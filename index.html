@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دليل كاميرات وأنظمة المراقبة</title>
-<meta name="claude:search" content="دليل مصوّر باللغة العربية لكاميرات وأنظمة المراقبة، يركّز على كاميرات الأشعة تحت الحمراء ويبدأ من المبادئ الأساسية: الوحدات، والضوء بوصفه موجة، وإشعاع الأجسام الساخنة، والنوافذ الجوية، وآلية استشعار الضوء. يغطي نطاقات المرئي وNIR وSWIR وMWIR وLWIR وتقنيات الحساسات مثل InGaAs والنقاط الكمية وInSb وMCT والميكروبولوميتر، مع رسوم توضيحية وأداة تفاعلية ومسرد للمصطلحات، إضافة إلى أنظمة المراقبة الأخرى كالكاميرات النهارية ومكثفات الرؤية الليلية والرادار والليدار.">
+<title>مرجع البصريات وأنظمة المراقبة</title>
+<meta name="claude:search" content="مرجع مصوّر باللغة العربية في البصريات وكاميرات وأنظمة المراقبة، يشمل الانكسار والعدسات ومجال الرؤية والحيود ومدى الرصد والليزر، مع محاكيات تفاعلية، يركّز على كاميرات الأشعة تحت الحمراء ويبدأ من المبادئ الأساسية: الوحدات، والضوء بوصفه موجة، وإشعاع الأجسام الساخنة، والنوافذ الجوية، وآلية استشعار الضوء. يغطي نطاقات المرئي وNIR وSWIR وMWIR وLWIR وتقنيات الحساسات مثل InGaAs والنقاط الكمية وInSb وMCT والميكروبولوميتر، مع رسوم توضيحية وأداة تفاعلية ومسرد للمصطلحات، إضافة إلى أنظمة المراقبة الأخرى كالكاميرات النهارية ومكثفات الرؤية الليلية والرادار والليدار.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +24,11 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 .scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:#08102a;position:sticky;top:0;z-index:5}
 .scroll a{flex:none;color:var(--ink);text-decoration:none;background:var(--card);padding:8px 14px;border-radius:99px;font-size:14px;white-space:nowrap}
 .scroll a:focus-visible,.scroll a:hover{outline:2px solid var(--acc)}
+select,.lab input[type=number]{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
+select:focus-visible,.lab input:focus-visible{outline:2px solid var(--acc)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 20px;margin-bottom:8px}.ctl label{display:grid;gap:4px;font-size:15px;color:var(--mut)}
+.ctl output{color:var(--acc);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.part{background:#08102a;padding:22px max(5vw,16px);border-block:1px solid var(--line)}.part h2{margin:0;color:var(--acc);font-size:clamp(22px,3vw,28px)}.part p{margin:4px 0 0;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -40,13 +45,13 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 .lad b{display:grid;place-items:center;height:56px;border-radius:10px;color:#0b1433;font-size:18px}
 .lad p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}.lad small{display:block;color:var(--mut);direction:ltr;text-align:right;font-size:14px}
 .lad .gap{background:none;padding:2px 10px;color:var(--mut);font-size:14px;display:block;text-align:center}
-@media(max-width:640px){.wide{display:none}.mob{display:block}body{font-size:16px}.hero p{font-size:16px}.sm text{font-size:16px}.band{padding-block:28px}.two{gap:18px}.ana{padding:12px 14px}}
+@media(max-width:640px){.wide{display:none}.mob{display:block}body{font-size:16px}.hero p{font-size:16px}.sm text{font-size:16px}.big text{font-size:24px}.band{padding-block:28px}.two{gap:18px}.ana{padding:12px 14px}}
 </style>
 <header class="band hero">
 <div class="in">
-<h1>دليل كاميرات وأنظمة المراقبة: من الأشعة تحت الحمراء إلى الرادار</h1>
+<h1>مرجع البصريات وأنظمة المراقبة: من أساسيات الضوء إلى الكاميرات الحرارية</h1>
 <div class="by"><span>إعداد: أسامة الداموك</span><a href="https://www.linkedin.com/in/osama-aldamok/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>LinkedIn</a></div>
-<p>تلتقط كل كاميرا جزءًا محددًا من الضوء. والعين البشرية لا ترى إلا جزءًا صغيرًا منه هو الألوان المعروفة، أما الباقي فلا تراه. تلخّص الخريطة الآتية محتوى الدليل كله، وتشرح الأقسام التالية كل جزء منها خطوة بخطوة.</p>
+<p>تلتقط كل كاميرا جزءًا محددًا من الضوء. والعين البشرية لا ترى إلا جزءًا صغيرًا منه هو الألوان المعروفة، أما الباقي فلا تراه. يتناول هذا المرجع أساسيات الضوء والعدسات والحساسات، ثم أنواع الكاميرات وأنظمة المراقبة، مع أدوات تفاعلية في كل جزء. وتلخّص الخريطة الآتية نطاقات الطيف التي يغطيها.</p>
 <div class="lad mob" aria-label="خريطة النطاقات">
 <div><b style="background:#b9a3ff">UV</b><p>فوق البنفسجي: أقصر موجةً من الطيف المرئي<small>أقل من 0.4 µm</small></p></div>
 <div><b style="background:linear-gradient(90deg,#3b6fe8,#2fbf71,#f7e463,#e8452c)">مرئي</b><p>النطاق الذي تدركه العين البشرية<small>0.4 – 0.7 µm</small></p></div>
@@ -88,10 +93,11 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </header>
 
 <nav class="scroll" aria-label="أقسام الدليل">
-<a href="#units">وحدات القياس</a><a href="#wave">١ الطبيعة الموجية</a><a href="#heat">٢ الإشعاع الحراري</a><a href="#see">٣ الانعكاس والانبعاث</a><a href="#air">٤ النوافذ الجوية</a><a href="#detect">٥ مبدأ عمل الحساس</a><a href="#cool">٦ التبريد</a><a href="#types">نطاقات التصوير</a><a href="#tech">تقنيات الحساسات</a><a href="#qd">النقاط الكمية</a><a href="#lab">أداة تفاعلية</a><a href="#surv">أنظمة المراقبة</a><a href="#sum">الملخص</a><a href="#gloss">المصطلحات</a>
+<a href="#units">وحدات القياس</a><a href="#wave">الطبيعة الموجية</a><a href="#refr">الانكسار</a><a href="#heat">الإشعاع الحراري</a><a href="#see">الانعكاس والانبعاث</a><a href="#air">النوافذ الجوية</a><a href="#lens">العدسات</a><a href="#fov">مجال الرؤية</a><a href="#diff">الحيود</a><a href="#detect">مبدأ عمل الحساس</a><a href="#cool">التبريد</a><a href="#perf">مقاييس الأداء</a><a href="#types">نطاقات التصوير</a><a href="#tech">تقنيات الحساسات</a><a href="#qd">النقاط الكمية</a><a href="#lab">أداة تفاعلية</a><a href="#laser">الليزر</a><a href="#surv">أنظمة المراقبة</a><a href="#sum">الملخص</a><a href="#gloss">المصطلحات</a>
 </nav>
 
 <style>.u .big{font-size:30px;font-weight:700;color:var(--acc);direction:ltr;display:block;line-height:1.3}.u p{margin:0;font-size:16px}</style>
+<div class="part"><div class="in"><h2>الجزء الأول: طبيعة الضوء</h2><p>الوحدات، والموجات، والانكسار، والإشعاع الحراري، والغلاف الجوي.</p></div></div>
 <section class="band" id="units">
 <div class="in">
 <h2>وحدات القياس المستخدمة</h2>
@@ -108,7 +114,7 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 <section class="band alt" id="wave">
 <div class="in two">
 <div>
-<h2>١. الطبيعة الموجية للضوء</h2>
+<h2>الطبيعة الموجية للضوء</h2>
 <p>إذا أمسكت طرف حبل وهززته، تتكون على الحبل موجات تتحرك. ويمكن وصف هذه الموجات بأمرين:</p>
 <p><b>الطول الموجي</b> <span class="en">Wavelength</span>: المسافة بين قمتين متتاليتين.<br><b>التردد</b> <span class="en">Frequency</span>: عدد الموجات التي تمر في الثانية الواحدة.</p>
 <div class="ana"><strong>تشبيه مبسّط:</strong> إذا هززت الحبل بسرعة تتقارب الموجات وتحتاج إلى جهد أكبر، أي طاقة أعلى. وإذا هززته ببطء تتباعد الموجات وتحتاج إلى طاقة أقل.</div>
@@ -128,23 +134,33 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </div>
 </section>
 
-<section class="band" id="heat">
+<section class="band" id="refr">
+<div class="in two">
+<div>
+<h2>الانعكاس والانكسار</h2>
+<p>عندما يصطدم الضوء بسطح فاصل بين مادتين، كالهواء والزجاج، يرتد جزء منه وهو <b>الانعكاس</b> <span class="en">Reflection</span>، وينفذ الجزء الآخر إلى المادة الثانية مع تغيّر في اتجاهه وهو <b>الانكسار</b> <span class="en">Refraction</span>.</p>
+<p>يحدث الانكسار لأن سرعة الضوء تختلف من مادة إلى أخرى. ويُقاس ذلك بـ<b>معامل الانكسار</b> <span class="en">Refractive index – n</span>: وهو سرعة الضوء في الفراغ مقسومة على سرعته في المادة. فكلما ارتفع المعامل تباطأ الضوء وانحرف أكثر نحو الخط العمودي.</p>
+<div class="ana"><strong>قانون سنل</strong> <span class="en">Snell's law</span>: n₁ × sin(θ₁) = n₂ × sin(θ₂)، حيث θ زاوية الشعاع مع الخط العمودي على السطح.</div>
+<p>وعلى هذا المبدأ تعمل العدسات كلها. وإذا انتقل الضوء من مادة عالية المعامل إلى أخرى أقل منها بزاوية كبيرة، ينعكس كليًا دون أن ينفذ، وهو <b>الانعكاس الكلي الداخلي</b> <span class="en">Total internal reflection</span> الذي تقوم عليه الألياف الضوئية.</p>
+</div>
+<div class="lab">
+<div class="ctl"><label for="sn1">زاوية السقوط <output id="sn1o"></output></label><input type="range" id="sn1" min="0" max="80" value="45"><label for="snm">المادة<select id="snm"><option value="1.33">ماء (n = 1.33)</option><option value="1.5" selected>زجاج (n = 1.5)</option><option value="2.42">ألماس (n = 2.42)</option><option value="4">جرمانيوم للأشعة تحت الحمراء (n = 4.0)</option></select></label></div>
+<svg id="snsvg" viewBox="0 0 400 300" class="ltr big" role="img" aria-label="محاكاة انكسار شعاع ضوئي"></svg>
+<div class="read" style="margin-bottom:0"><div><span>زاوية الانكسار</span><strong id="sn2" class="ltr"></strong></div><div><span>سرعة الضوء في المادة</span><strong id="snv"></strong></div></div>
+</div>
+</div>
+</section>
+<section class="band alt" id="heat">
 <div class="in two">
 <div class="fig">
-<svg viewBox="0 0 500 320" class="ltr sm" role="img" aria-label="منحنيات إشعاع الأجسام عند درجات حرارة مختلفة">
-<line x1="40" y1="270" x2="480" y2="270" stroke="#2a3a78"/><line x1="40" y1="20" x2="40" y2="270" stroke="#2a3a78"/>
-<g fill="none" stroke-width="4">
-<path d="M45 268 C70 40 95 30 140 120 S260 255 470 266" stroke="#f7e463"/>
-<path d="M60 269 C120 150 160 110 200 140 S330 250 470 262" stroke="#e8452c"/>
-<path d="M90 269 C200 230 260 205 330 215 S430 245 470 252" stroke="#4fc1c6"/>
-</g>
-<g font-size="14"><text x="110" y="35" fill="#f7e463">الشمس ~5500°م: الذروة 0.5</text><text x="200" y="125" fill="#e8452c">معدن 500°م: الذروة 3.7</text><text x="270" y="198" fill="#4fc1c6">إنسان 37°م: الذروة 9.3</text></g>
-<g font-size="13" fill="#aab3d6" text-anchor="middle"><text x="260" y="296">الطول الموجي بالميكرون ← (رسم توضيحي)</text></g>
-<text x="18" y="150" font-size="13" fill="#aab3d6" transform="rotate(-90 18 150)" text-anchor="middle">قوة الإشعاع</text>
-</svg>
+<div class="lab">
+<div class="ctl"><label for="pt">درجة حرارة الجسم <output id="pto"></output></label><input type="range" id="pt" min="0" max="1000" value="270"></div>
+<svg id="plsvg" viewBox="0 0 600 280" class="ltr big" role="img" aria-label="منحنى إشعاع الجسم الأسود"></svg>
+<div class="read" style="margin-bottom:0"><div><span>طول موجة الذروة</span><strong id="plp" class="ltr"></strong></div><div><span>النطاق الأقوى</span><strong id="plb"></strong></div><div><span>الطاقة الكلية مقارنة بجسم الإنسان</span><strong id="plr" class="ltr"></strong></div></div>
+</div>
 </div>
 <div>
-<h2>٢. الإشعاع الحراري</h2>
+<h2>الإشعاع الحراري</h2>
 <p>عند تسخين قطعة حديد على النار تتوهج أولًا بلون أحمر داكن، ثم برتقالي، ثم أبيض. فكلما ارتفعت الحرارة صار الضوء الأقوى الصادر منها (ويسمى <b>الذروة</b>) بموجات أقصر.</p>
 <p>وقبل أن يتوهج الحديد، عند 200°م مثلًا، يُصدر ضوءًا أيضًا، لكن بموجات أطول من أن تراها العين. وجسم الإنسان عند 37°م يُصدر بدوره ضوءًا غير مرئي تقع ذروته قرب 9 ميكرون. وهذا الضوء غير المرئي هو ما نشعر به حرارةً.</p>
 <div class="ana"><strong>قاعدة تقريبية</strong> <span class="en">Wien's law</span>: موقع الذروة بالميكرون = 2898 ÷ درجة الحرارة بالكلفن. فلجسم الإنسان: 2898 ÷ 310 ≈ 9.3 ميكرون.</div>
@@ -153,9 +169,9 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </div>
 </section>
 
-<section class="band alt" id="see">
+<section class="band" id="see">
 <div class="in">
-<h2>٣. آليتا التصوير: الانعكاس والانبعاث</h2>
+<h2>آليتا التصوير: الانعكاس والانبعاث</h2>
 <p>تنقسم كاميرات التصوير بحسب مصدر الإشعاع الذي ترصده إلى فئتين: كاميرات ترصد <b>الإشعاع المنعكس</b> <span class="en">Reflected radiation</span> عن الأجسام كما تفعل العين، وكاميرات ترصد <b>الإشعاع الحراري المنبعث</b> <span class="en">Emitted thermal radiation</span> من الأجسام ذاتها.</p>
 <div class="cards">
 <div class="card">
@@ -186,9 +202,9 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </div>
 </section>
 
-<section class="band" id="air">
+<section class="band alt" id="air">
 <div class="in">
-<h2>٤. النفاذية الجوية</h2>
+<h2>النفاذية الجوية</h2>
 <p>يحتوي الغلاف الجوي على بخار الماء وثاني أكسيد الكربون وغازات أخرى تمتص أطوالًا موجية محددة، فتضعف قبل أن تقطع مسافات طويلة. لذلك صُممت الكاميرات لتعمل ضمن الأطوال الموجية ذات النفاذية العالية، وتسمى <b>النوافذ الجوية</b> <span class="en">Atmospheric windows</span>. وهذا ما يفسر النطاقات المحجوبة بين الأنواع في الخريطة أعلاه.</p>
 <div class="lad mob">
 <div><b style="background:#4fc1c6">١</b><p>النافذة الأولى: المرئي و NIR و SWIR، مع نطاقي امتصاص لبخار الماء عند 1.4 و1.9 ميكرون<small>0.4 – 2.5 µm</small></p></div>
@@ -208,10 +224,70 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </div>
 </section>
 
+<div class="part"><div class="in"><h2>الجزء الثاني: العدسات وتكوين الصورة</h2><p>كيف تجمع العدسة الضوء، وما الذي يحدد مجال الرؤية ودقة الصورة.</p></div></div>
+<section class="band" id="lens">
+<div class="in two">
+<div>
+<h2>العدسة والبعد البؤري</h2>
+<p>العدسة المحدبة <span class="en">Convex lens</span> تكسر الأشعة المتوازية فتجمعها في نقطة واحدة تسمى <b>البؤرة</b> <span class="en">Focal point</span>، وتسمى المسافة بين العدسة والبؤرة <b>البعد البؤري</b> <span class="en">Focal length – f</span>.</p>
+<p>وتحدد العلاقة الآتية موضع الصورة: <span class="ltr" style="display:inline-block">1/f = 1/u + 1/v</span>، حيث u بُعد الجسم عن العدسة، و v بُعد الصورة عنها.</p>
+<p>وفي الكاميرا يكون الجسم بعيدًا جدًا مقارنة بالبعد البؤري، فتتكون الصورة قرب البؤرة تمامًا، وهناك يوضع الحساس. أما إذا اقترب الجسم من العدسة أكثر من بعدها البؤري، فلا تتكون صورة حقيقية، بل صورة تخيلية مكبرة كما في العدسة المكبرة.</p>
+<p>حرّك الجسم في المحاكي، ولاحظ تغيّر موضع الصورة وحجمها واتجاهها.</p>
+</div>
+<div class="lab">
+<div class="ctl"><label for="lu">بُعد الجسم عن العدسة <output id="luo"></output></label><input type="range" id="lu" min="20" max="200" value="120"></div>
+<svg id="lnsvg" viewBox="0 0 600 260" class="ltr big" role="img" aria-label="مخطط مسار الأشعة في عدسة محدبة"></svg>
+<div class="read" style="margin-bottom:0"><div><span>بُعد الصورة</span><strong id="lv" class="ltr"></strong></div><div><span>التكبير</span><strong id="lm" class="ltr"></strong></div><div><span>نوع الصورة</span><strong id="lt"></strong></div></div>
+<p style="font-size:14px;color:var(--mut);margin:10px 0 0">البعد البؤري في المحاكي 50 ملم.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="fov">
+<div class="in two">
+<div>
+<h2>مجال الرؤية</h2>
+<p><b>مجال الرؤية</b> <span class="en">Field of View – FOV</span> هو الزاوية التي تغطيها الكاميرا من المشهد. ويتحدد بعاملين: عرض الحساس والبعد البؤري للعدسة.</p>
+<div class="ana"><strong>العلاقة:</strong> <span class="ltr" style="display:inline-block">FOV = 2 × arctan(w ÷ 2f)</span>، حيث w عرض الحساس و f البعد البؤري.</div>
+<p>فالعدسة ذات البعد البؤري القصير تعطي <b>مجالًا واسعًا</b> يناسب مراقبة مساحة كبيرة قريبة، والعدسة ذات البعد البؤري الطويل تعطي <b>مجالًا ضيقًا</b> مع تقريب كبير يناسب الرصد البعيد. ولذلك تزوَّد كاميرات المراقبة بعيدة المدى بعدسات تقريب <span class="en">Zoom</span> تجمع الحالتين.</p>
+</div>
+<div class="lab">
+<div class="ctl">
+<label for="fs">الحساس<select id="fs"><option value="6.4">كاميرا مرئية (عرض 6.4 ملم)</option><option value="7.68" selected>حراري 640 بكسل × 12 ميكرون (7.7 ملم)</option><option value="10.88">حراري 640 بكسل × 17 ميكرون (10.9 ملم)</option><option value="4.8">حراري 384 بكسل × 12.5 ميكرون (4.8 ملم)</option></select></label>
+<label for="ff">البعد البؤري <output id="ffo"></output></label><input type="range" id="ff" min="0" max="1000" value="400">
+<label for="fd">مسافة الهدف<select id="fd"><option value="100">100 م</option><option value="500">500 م</option><option value="1000" selected>1 كم</option><option value="5000">5 كم</option></select></label>
+</div>
+<svg id="fvsvg" viewBox="0 0 600 220" class="ltr big" role="img" aria-label="زاوية مجال الرؤية"></svg>
+<div class="read" style="margin-bottom:0"><div><span>مجال الرؤية الأفقي</span><strong id="fa" class="ltr"></strong></div><div><span>العرض المغطى عند الهدف</span><strong id="fw"></strong></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="diff">
+<div class="in two">
+<div>
+<h2>رقم البؤرة وحد الحيود</h2>
+<p><b>رقم البؤرة</b> <span class="en">f-number – F/#</span> هو البعد البؤري مقسومًا على قطر فتحة العدسة. فالرقم الصغير (مثل F/1) يعني فتحة واسعة تجمع ضوءًا أكثر، والرقم الكبير (مثل F/8) يعني فتحة ضيقة.</p>
+<p>ومهما بلغت جودة العدسة، لا يمكن أن تُركّز الضوء في نقطة متناهية الصغر، بل في بقعة دائرية تسمى <b>قرص إيري</b> <span class="en">Airy disk</span>، بسبب ظاهرة <b>الحيود</b> <span class="en">Diffraction</span>.</p>
+<div class="ana"><strong>قطر البقعة تقريبًا:</strong> <span class="ltr" style="display:inline-block">d = 2.44 × λ × F/#</span>. فهو يكبر بزيادة الطول الموجي.</div>
+<p>وهذا يفسّر أمرين: لماذا تُصنع عدسات الكاميرات الحرارية بفتحات واسعة (F/1 تقريبًا)، ولماذا لا يمكن تصغير بكسلات الحساس الحراري كثيرًا؛ فإذا كانت البقعة أكبر من البكسل، لا تزيد البكسلات الإضافية في التفاصيل.</p>
+</div>
+<div class="lab">
+<div class="ctl">
+<label for="dl">الطول الموجي<select id="dl"><option value="0.55">مرئي 0.55 µm</option><option value="1.55">SWIR 1.55 µm</option><option value="4">MWIR 4 µm</option><option value="10" selected>LWIR 10 µm</option></select></label>
+<label for="dn">رقم البؤرة <output id="dno"></output></label><input type="range" id="dn" min="10" max="80" value="10">
+<label for="dp">حجم البكسل<select id="dp"><option value="3">3 µm (مرئي)</option><option value="5">5 µm (SWIR)</option><option value="12" selected>12 µm (حراري)</option><option value="17">17 µm (حراري)</option></select></label>
+</div>
+<svg id="dfsvg" viewBox="0 0 600 220" class="ltr big" role="img" aria-label="مقارنة قرص إيري بحجم البكسل"></svg>
+<div class="read" style="margin-bottom:0"><div><span>قطر بقعة الحيود</span><strong id="dd" class="ltr"></strong></div><div><span>التقييم</span><strong id="dv"></strong></div></div>
+</div>
+</div>
+</section>
+<div class="part"><div class="in"><h2>الجزء الثالث: الحساسات</h2><p>كيف يتحول الضوء إلى إشارة كهربائية، ودور التبريد ومقاييس الأداء.</p></div></div>
 <section class="band alt" id="detect">
 <div class="in two">
 <div>
-<h2>٥. مبدأ عمل الحساس: فجوة الطاقة</h2>
+<h2>مبدأ عمل الحساس: فجوة الطاقة</h2>
 <p>الحساس هو الجزء الإلكتروني في الكاميرا الذي يحوّل الضوء إلى إشارة كهربائية، مثل "شبكية العين" في الكاميرا. ويُصنع من مادة تسمى <b>شبه موصل</b> <span class="en">Semiconductor</span>، وهي المواد نفسها التي تُصنع منها الشرائح الإلكترونية.</p>
 <p>داخل هذه المادة إلكترونات ساكنة، ولكي يتحرك الإلكترون ويتولد تيار كهربائي يجب أن يكتسب قدرًا معينًا من الطاقة. يسمى هذا القدر <b>فجوة الطاقة</b> <span class="en">Band gap</span>، ونرمز له بـ Eg.</p>
 <div class="ana"><strong>تشبيه مبسّط:</strong> تخيّل كرة أسفل درجة سلّم. إن دفعتها بقوة كافية صعدت الدرجة، وإن كانت الدفعة أضعف من ارتفاع الدرجة عادت إلى مكانها مهما كررت. فالفوتون هو الدفعة، وارتفاع الدرجة هو فجوة الطاقة.</div>
@@ -248,7 +324,7 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </svg>
 </div>
 <div>
-<h2>٦. التبريد وأثره في أداء الحساس</h2>
+<h2>التبريد وأثره في أداء الحساس</h2>
 <p>إذا كانت فجوة الطاقة صغيرة جدًا، كما في المادتين InSb و MCT، تكفي <b>حرارة الحساس نفسه</b> لتحريك الإلكترونات دون أي ضوء. فيتولد تيار كهربائي غير مرغوب يسمى <b>التيار المظلم</b> <span class="en">Dark current</span>، وتظهر في الصورة حبيبات وتشويش تسمى <b>الضوضاء</b> <span class="en">Noise</span>.</p>
 <div class="ana"><strong>تشبيه مبسّط:</strong> كمن يحاول سماع همسة في غرفة مزدحمة بالأصوات؛ لا بد من إسكات الغرفة أولًا. والتبريد هو إسكات "ضجيج" الحرارة داخل الحساس.</div>
 <p>لذلك تُزوَّد كاميرات MWIR والكاميرات الحرارية عالية الأداء بجهاز تبريد صغير يسمى <b>مبرّد ستيرلنغ</b> <span class="en">Stirling cryocooler</span>، يعمل بمكابس صغيرة ويبرّد الحساس إلى نحو 196 درجة تحت الصفر. وهذا الجهاز له عمر تشغيلي محدد ويحتاج إلى صيانة، ويرفع ثمن الكاميرا ووزنها.</p>
@@ -257,13 +333,42 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </div>
 </section>
 
+<section class="band alt" id="perf">
+<div class="in">
+<h2>مقاييس أداء الكاميرات</h2>
+<div class="cards" style="margin-bottom:28px">
+<div class="card"><h3>الدقة <span class="en">Resolution</span></h3><p style="margin:0">عدد البكسلات في الحساس، مثل 640 × 512. وكلما زاد العدد ظهرت تفاصيل أكثر في مجال الرؤية نفسه.</p></div>
+<div class="card"><h3>حجم البكسل <span class="en">Pixel pitch</span></h3><p style="margin:0">المسافة بين مراكز البكسلات بالميكرون. وتصغيره يتيح حساسًا أصغر وعدسة أصغر للمدى نفسه، ضمن حدود الحيود.</p></div>
+<div class="card"><h3>الحساسية الحرارية <span class="en">NETD</span></h3><p style="margin:0">أصغر فرق في درجة الحرارة تستطيع الكاميرا تمييزه، ويُقاس بالمللي كلفن (mK). الكاميرات غير المبرّدة الحديثة أقل من 50 mK غالبًا، والمبرّدة قد تصل إلى نحو 20 mK أو أقل.</p></div>
+<div class="card"><h3>زاوية البكسل <span class="en">IFOV</span></h3><p style="margin:0">الزاوية التي يغطيها بكسل واحد من المشهد، وتساوي حجم البكسل مقسومًا على البعد البؤري. وهي أساس حساب مدى الرصد.</p></div>
+</div>
+<div class="two" style="align-items:start">
+<div>
+<h3>مدى الاكتشاف والتمييز والتعرّف <span class="en">DRI</span></h3>
+<p>يُعبَّر عن مدى كاميرات المراقبة بثلاث مسافات، تعتمد على عدد البكسلات التي يشغلها الهدف في الصورة، وفق <b>معايير جونسون</b> <span class="en">Johnson criteria</span>:</p>
+<p><b>الاكتشاف</b> <span class="en">Detection</span>: معرفة وجود جسم (نحو 2 بكسل).<br><b>التمييز</b> <span class="en">Recognition</span>: تحديد فئته، إنسان أم مركبة (نحو 8 بكسلات).<br><b>التعرّف</b> <span class="en">Identification</span>: تحديد نوعه بدقة (نحو 13 بكسلًا).</p>
+<div class="ana"><strong>العلاقة:</strong> المدى = (حجم الهدف × البعد البؤري) ÷ (عدد البكسلات × حجم البكسل).</div>
+</div>
+<div class="lab">
+<div class="ctl">
+<label for="drt">الهدف<select id="drt"><option value="0.75">إنسان (البعد الحرج 0.75 م)</option><option value="2.3">مركبة (البعد الحرج 2.3 م)</option></select></label>
+<label for="drp">حجم البكسل<select id="drp"><option value="12" selected>12 µm</option><option value="17">17 µm</option><option value="5">5 µm</option></select></label>
+<label for="drf">البعد البؤري <output id="drfo"></output></label><input type="range" id="drf" min="10" max="300" value="100">
+</div>
+<div id="dri" class="det"></div>
+<p style="font-size:14px;color:var(--mut);margin:12px 0 0">قيم نظرية تفترض جوًا صافيًا، وتنخفض المسافات الفعلية بتأثير الغلاف الجوي وتباين الهدف مع خلفيته.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="part"><div class="in"><h2>الجزء الرابع: أنواع الكاميرات وتقنياتها</h2><p>نطاقات التصوير، وتقنيات الحساسات، والليزر، وأنظمة المراقبة.</p></div></div>
 <style>
 .types{display:grid;gap:16px}.t{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;background:var(--card);border-radius:16px;padding:18px;align-items:start}
 .t .sw{border-radius:12px;padding:14px;color:#0b1433;font-weight:700;font-size:22px;min-height:100%}.t .sw small{display:block;font-size:14px;font-weight:600}.t .sw i{display:block;font-style:normal;font-size:14px;font-weight:600;direction:ltr;text-align:right}
 .t dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px 18px;margin:8px 0 0}.t dt{color:var(--mut);font-size:14px}.t dd{margin:0 0 6px}
 @media(max-width:600px){.t{grid-template-columns:1fr;gap:10px;padding:14px}.t .sw{min-height:0}.t dl{grid-template-columns:5.5em minmax(0,1fr);gap:8px 12px;font-size:15px}.t dt{padding-top:2px}.t dd{margin:0}}
 </style>
-<section class="band alt" id="types">
+<section class="band" id="types">
 <div class="in">
 <h2>نطاقات التصوير الخمسة وخصائصها</h2>
 <p>يمثّل كل نطاق مما يلي جزءًا من الطيف، ويقابله نوع من الحساسات يلائمه. والاختصارات مأخوذة من المسميات الإنجليزية، ومعناها موضّح مع كل نطاق.</p>
@@ -272,7 +377,7 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </section>
 
 <style>.sens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}.sens div{background:var(--card);border-radius:14px;padding:14px 16px}.sens h3{margin:0 0 2px;color:var(--acc)}.sens .nm{color:var(--mut);font-size:14px;margin:0 0 8px}.sens dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}.sens dt{color:var(--mut)}.sens dd{margin:0}</style>
-<section class="band" id="tech">
+<section class="band alt" id="tech">
 <div class="in">
 <h2>تقنيات الحساسات: عائلتان رئيستان</h2>
 <div class="two" style="align-items:start">
@@ -299,7 +404,7 @@ p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(-
 </div>
 </section>
 
-<section class="band alt" id="qd">
+<section class="band" id="qd">
 <div class="in two">
 <div>
 <h2>النقاط الكمية: الحجم يحدد ما تراه</h2>
@@ -337,7 +442,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc)}
 .ok{color:var(--cool);font-weight:600}.no{color:var(--mut)}
 @media(max-width:600px){.det div{grid-template-columns:100px minmax(0,1fr) 60px;font-size:14px}}
 </style>
-<section class="band" id="lab">
+<section class="band alt" id="lab">
 <div class="in">
 <h2>أداة تفاعلية: الطول الموجي والحساسات</h2>
 <p>حرّك المؤشر لعرض النطاق الذي يقع فيه الطول الموجي، وطاقة الفوتون، والأجسام التي تبلغ ذروة إشعاعها عنده، والحساسات العاملة ضمنه.</p>
@@ -356,6 +461,21 @@ input[type=range]:focus-visible{outline:2px solid var(--acc)}
 </div>
 </section>
 
+<section class="band" id="laser">
+<div class="in two">
+<div>
+<h2>الليزر في أنظمة الرصد</h2>
+<p><b>الليزر</b> <span class="en">LASER</span> ضوء بطول موجي واحد تقريبًا، تسير أشعته متوازية تقريبًا ومركّزة، فيقطع مسافات طويلة دون أن يتشتت كثيرًا. ومن أبرز استخداماته في المراقبة:</p>
+<p><b>محدد المدى</b> <span class="en">Laser Rangefinder</span>: يرسل نبضة ويقيس زمن عودتها، والمسافة = (سرعة الضوء × الزمن) ÷ 2.<br><b>محدد الأهداف</b> <span class="en">Laser Designator</span>: يضيء الهدف بنبضات مشفّرة، غالبًا عند 1.064 ميكرون، لتوجيه الذخائر الموجّهة بالليزر.<br><b>الإضاءة المساعدة</b> <span class="en">Laser Illuminator</span>: تضيء المشهد بأشعة غير مرئية لكاميرات NIR و SWIR.</p>
+<p>ويُفضَّل الطول الموجي 1.55 ميكرون في كثير من محددات المدى الحديثة لأنه <b>أكثر أمانًا على العين</b>؛ إذ تمتصه الأجزاء الأمامية من العين قبل أن يصل إلى الشبكية.</p>
+</div>
+<div class="lab">
+<div class="ctl"><label for="lz">زمن عودة النبضة <output id="lzo"></output></label><input type="range" id="lz" min="0" max="1000" value="500"></div>
+<svg id="lzsvg" viewBox="0 0 600 160" class="ltr big" role="img" aria-label="نبضة ليزر تذهب إلى الهدف وتعود"></svg>
+<div class="read" style="margin-bottom:0"><div><span>المسافة إلى الهدف</span><strong id="lzd"></strong></div></div>
+</div>
+</div>
+</section>
 <style>
 .grp{margin:26px 0 10px;color:var(--cool)}
 .sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
@@ -446,7 +566,7 @@ const V=[
 ['lid','الليدار','LiDAR','يرسل نبضات ليزر ويحسب زمن عودتها، فيرسم خريطة ثلاثية الأبعاد دقيقة للمكان.','السيارات الذاتية والمسح ثلاثي الأبعاد'],
 ['ac','الحساسات الصوتية والاهتزازية','Acoustic / Seismic','تلتقط أصوات الطائرات المسيّرة والمركبات، أو اهتزاز الأرض من خطوات الأشخاص.','حماية الحدود والمنشآت']]];
 V.forEach((g,i)=>{document.getElementById('sv'+(i+1)).innerHTML=g.map(c=>`<div class="card">${ic[c[0]]}<div><h3>${c[1]} <span class="en">${c[2]}</span></h3><p>${c[3]}</p><span class="tag">${c[4]}</span></div></div>`).join('')});
-const G=[['الطيف الكهرومغناطيسي','Electromagnetic spectrum','كل أنواع الضوء مرتّبة حسب طول الموجة، من المرئي وغير المرئي.'],['الطول الموجي','Wavelength','المسافة بين قمتين متتاليتين في الموجة.'],['الفوتون','Photon','أصغر حبة من الضوء، تحمل قدرًا صغيرًا من الطاقة.'],['الأشعة تحت الحمراء','Infrared – IR','ضوء غير مرئي أطول موجةً من اللون الأحمر.'],['شبه الموصل','Semiconductor','مادة تتوسط بين الموصل والعازل، وتُصنع منها الشرائح والحساسات.'],['فجوة الطاقة','Band gap','أقل طاقة يحتاجها الإلكترون ليتحرك ويولّد تيارًا.'],['الحساس','Sensor / Detector','الجزء الذي يحوّل الضوء إلى إشارة كهربائية داخل الكاميرا.'],['البكسل','Pixel','نقطة واحدة من النقاط الكثيرة التي تتكون منها الصورة.'],['التيار المظلم','Dark current','تيار يولّده الحساس من حرارته الذاتية دون ضوء.'],['الضوضاء','Noise','تشويش يظهر كحبيبات في الصورة ويقلل وضوحها.'],['النوافذ الجوية','Atmospheric windows','نطاقات طيفية ينفذ فيها الإشعاع عبر الغلاف الجوي بامتصاص منخفض.'],['الجرمانيوم','Germanium','مادة تُصنع منها عدسات الكاميرات الحرارية لنفاذيتها العالية للإشعاع الحراري.'],['مبرّد ستيرلنغ','Stirling cryocooler','جهاز تبريد صغير بمكابس يبرّد الحساس إلى نحو 196 تحت الصفر.'],['خلية بلتيير','Peltier cooler','قطعة كهربائية صغيرة تبرّد تبريدًا بسيطًا دون أجزاء متحركة.'],['CMOS','Complementary Metal-Oxide-Semiconductor','نوع شائع من شرائح الحساسات المستخدمة في الهواتف والكاميرات.'],['T2SL','Type-II Superlattice','مادة حساسات حديثة مكونة من طبقات رقيقة جدًا متتالية.'],['VOx','Vanadium Oxide','أكسيد الفاناديوم، وتُصنع منه أغشية الميكروبولوميتر.'],['PbS','Lead Sulfide','كبريتيد الرصاص، من أشهر مواد النقاط الكمية.'],['فوق البنفسجي','Ultraviolet – UV','ضوء غير مرئي أقصر موجةً من اللون البنفسجي.'],['مكثّف الصورة','Image Intensifier','جهاز يضخّم الضوء الخافت ليجعل الرؤية الليلية ممكنة.'],['الرادار','Radar','نظام يكتشف الأهداف بإرسال موجات راديو واستقبال ارتدادها.'],['الليدار','LiDAR','نظام يقيس المسافات بنبضات الليزر ويرسم خريطة ثلاثية الأبعاد.'],['متعدد الأطياف','Multispectral','تصوير عدة نطاقات من الضوء في وقت واحد لتمييز المواد.'],['دمج الحساسات','Sensor fusion','الجمع بين عدة حساسات للحصول على صورة أشمل للموقف.']];
+const G=[['الطيف الكهرومغناطيسي','Electromagnetic spectrum','كل أنواع الضوء مرتّبة حسب طول الموجة، من المرئي وغير المرئي.'],['الطول الموجي','Wavelength','المسافة بين قمتين متتاليتين في الموجة.'],['الفوتون','Photon','أصغر حبة من الضوء، تحمل قدرًا صغيرًا من الطاقة.'],['الأشعة تحت الحمراء','Infrared – IR','ضوء غير مرئي أطول موجةً من اللون الأحمر.'],['شبه الموصل','Semiconductor','مادة تتوسط بين الموصل والعازل، وتُصنع منها الشرائح والحساسات.'],['فجوة الطاقة','Band gap','أقل طاقة يحتاجها الإلكترون ليتحرك ويولّد تيارًا.'],['الحساس','Sensor / Detector','الجزء الذي يحوّل الضوء إلى إشارة كهربائية داخل الكاميرا.'],['البكسل','Pixel','نقطة واحدة من النقاط الكثيرة التي تتكون منها الصورة.'],['التيار المظلم','Dark current','تيار يولّده الحساس من حرارته الذاتية دون ضوء.'],['الضوضاء','Noise','تشويش يظهر كحبيبات في الصورة ويقلل وضوحها.'],['النوافذ الجوية','Atmospheric windows','نطاقات طيفية ينفذ فيها الإشعاع عبر الغلاف الجوي بامتصاص منخفض.'],['الجرمانيوم','Germanium','مادة تُصنع منها عدسات الكاميرات الحرارية لنفاذيتها العالية للإشعاع الحراري.'],['مبرّد ستيرلنغ','Stirling cryocooler','جهاز تبريد صغير بمكابس يبرّد الحساس إلى نحو 196 تحت الصفر.'],['خلية بلتيير','Peltier cooler','قطعة كهربائية صغيرة تبرّد تبريدًا بسيطًا دون أجزاء متحركة.'],['CMOS','Complementary Metal-Oxide-Semiconductor','نوع شائع من شرائح الحساسات المستخدمة في الهواتف والكاميرات.'],['T2SL','Type-II Superlattice','مادة حساسات حديثة مكونة من طبقات رقيقة جدًا متتالية.'],['VOx','Vanadium Oxide','أكسيد الفاناديوم، وتُصنع منه أغشية الميكروبولوميتر.'],['PbS','Lead Sulfide','كبريتيد الرصاص، من أشهر مواد النقاط الكمية.'],['فوق البنفسجي','Ultraviolet – UV','ضوء غير مرئي أقصر موجةً من اللون البنفسجي.'],['مكثّف الصورة','Image Intensifier','جهاز يضخّم الضوء الخافت ليجعل الرؤية الليلية ممكنة.'],['الرادار','Radar','نظام يكتشف الأهداف بإرسال موجات راديو واستقبال ارتدادها.'],['الليدار','LiDAR','نظام يقيس المسافات بنبضات الليزر ويرسم خريطة ثلاثية الأبعاد.'],['متعدد الأطياف','Multispectral','تصوير عدة نطاقات من الضوء في وقت واحد لتمييز المواد.'],['دمج الحساسات','Sensor fusion','الجمع بين عدة حساسات للحصول على صورة أشمل للموقف.'],['معامل الانكسار','Refractive index','نسبة سرعة الضوء في الفراغ إلى سرعته في المادة.'],['البعد البؤري','Focal length','المسافة بين العدسة والنقطة التي تتجمع فيها الأشعة المتوازية.'],['مجال الرؤية','Field of View – FOV','الزاوية التي تغطيها الكاميرا من المشهد.'],['رقم البؤرة','f-number','البعد البؤري مقسومًا على قطر فتحة العدسة.'],['الحيود','Diffraction','انتشار الضوء عند مروره بفتحة، ويحد من أصغر تفصيل يمكن تمييزه.'],['حجم البكسل','Pixel pitch','المسافة بين مراكز البكسلات المتجاورة في الحساس.'],['الحساسية الحرارية','NETD','أصغر فرق حرارة تميّزه الكاميرا الحرارية.'],['معايير جونسون','Johnson criteria','عدد البكسلات اللازمة لاكتشاف الهدف وتمييزه والتعرف عليه.'],['محدد المدى بالليزر','Laser Rangefinder','جهاز يقيس المسافة من زمن عودة نبضة الليزر.']];
 document.getElementById('glist').innerHTML=G.map(g=>`<div><dt>${g[0]} <span class="en">${g[1]}</span></dt><dd>${g[2]}</dd></div>`).join('');
 const D=[['سيليكون',0.35,1.1],['InGaAs',0.9,1.7],['InGaAs الممتد',1.0,2.5],['النقاط الكمية',0.4,2.0],['InSb',1.0,5.5],['MCT',1.0,14],['الميكروبولوميتر',8,14]];
 const lo=Math.log10(0.4),hi=Math.log10(16),pos=l=>(Math.log10(l)-lo)/(hi-lo)*100;
@@ -460,6 +580,71 @@ const C=Math.round(2898/l-273);document.getElementById('rt').textContent=(C>3000
 document.getElementById('ra').textContent=air(l);
 const p=pos(l);det.innerHTML=D.map(d=>{const on=l>=d[1]&&l<=d[2];return `<div><span>${d[0]}</span><div class="bar"><i style="left:${pos(d[1])}%;width:${pos(d[2])-pos(d[1])}%;background:${on?'var(--cool)':'#3a4a8a'}"></i><i style="left:${p}%;width:3px;background:var(--acc)"></i></div><span class="${on?'ok':'no'}">${on?'ضمن النطاق':'خارج النطاق'}</span></div>`}).join('')}
 s.addEventListener('input',up);up();
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const fmt=(x,d=0)=>x.toLocaleString('en',{maximumFractionDigits:d,minimumFractionDigits:d});
+const km=m=>m>=1000?fmt(m/1000,m>=10000?0:1)+' كم':fmt(m)+' م';
+/* Snell */
+function sn(){const t1=+$('sn1').value,n=+$('snm').value,r=Math.PI/180,t2=Math.asin(Math.sin(t1*r)/n)/r,L=140,cx=200,cy=150;
+$('sn1o').textContent=t1+'°';$('sn2').textContent=fmt(t2,1)+'°';$('snv').textContent=fmt(300000/n)+' كم/ث تقريبًا';
+const ix=cx-L*Math.sin(t1*r),iy=cy-L*Math.cos(t1*r),rx=cx+L*Math.sin(t2*r),ry=cy+L*Math.cos(t2*r),fx=cx+L*Math.sin(t1*r);
+$('snsvg').innerHTML=`<rect x="0" y="150" width="400" height="150" fill="#3b4fd8" opacity=".35"/><line x1="0" y1="150" x2="400" y2="150" stroke="#8d9bd6"/><line x1="200" y1="10" x2="200" y2="290" stroke="#aab3d6" stroke-dasharray="4 4"/>
+<line x1="${ix}" y1="${iy}" x2="200" y2="150" stroke="#f7e463" stroke-width="4"/><line x1="200" y1="150" x2="${rx}" y2="${ry}" stroke="#f7e463" stroke-width="4"/><line x1="200" y1="150" x2="${fx}" y2="${iy}" stroke="#f7e463" stroke-width="2" opacity=".35"/>
+<text x="20" y="30" fill="#eef1fb" font-size="15">هواء n = 1</text><text x="20" y="285" fill="#eef1fb" font-size="15">n = ${n}</text><text x="${fx-4}" y="${Math.max(iy-6,20)}" fill="#aab3d6" font-size="13" text-anchor="end">انعكاس</text>`}
+['sn1','snm'].forEach(i=>$(i).addEventListener('input',sn));sn();
+/* Planck */
+const pT=v=>200*30**(v/1000);
+function pl(){const T=pT(+$('pt').value),W=600,H=280,x0=40,x1=580,y0=240,y1=20,lmin=Math.log10(0.2),lmax=Math.log10(30),X=l=>x0+(Math.log10(l)-lmin)/(lmax-lmin)*(x1-x0);
+const B=l=>1/(l**5*(Math.exp(14388/(l*T))-1));let pts=[],mx=0,v=[];for(let i=0;i<=200;i++){const l=10**(lmin+(lmax-lmin)*i/200),b=B(l);v.push([l,b]);if(b>mx)mx=b}
+pts=v.map(([l,b])=>`${X(l).toFixed(1)},${(y0-(b/mx)*(y0-y1)).toFixed(1)}`).join(' ');const pk=2898/T;
+const ticks=[0.2,0.5,1,2,5,10,20].map(t=>`<text x="${X(t)}" y="${y0+20}" fill="#aab3d6" font-size="13" text-anchor="middle">${t}</text>`).join('');
+$('plsvg').innerHTML=`<rect x="${X(0.4)}" y="${y1}" width="${X(0.7)-X(0.4)}" height="${y0-y1}" fill="#f7e463" opacity=".12"/><text x="${(X(0.4)+X(0.7))/2}" y="${y1+16}" fill="#f7e463" font-size="12" text-anchor="middle">مرئي</text>
+<rect x="${X(8)}" y="${y1}" width="${X(14)-X(8)}" height="${y0-y1}" fill="#fab005" opacity=".1"/><text x="${(X(8)+X(14))/2}" y="${y1+16}" fill="#fab005" font-size="12" text-anchor="middle">LWIR</text>
+<rect x="${X(3)}" y="${y1}" width="${X(5)-X(3)}" height="${y0-y1}" fill="#f08c00" opacity=".1"/><text x="${(X(3)+X(5))/2}" y="${y1+16}" fill="#f08c00" font-size="12" text-anchor="middle">MWIR</text>
+<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#2a3a78"/>${ticks}<text x="${(x0+x1)/2}" y="${H-4}" fill="#aab3d6" font-size="13" text-anchor="middle">الطول الموجي (µm)</text>
+<polyline points="${pts}" fill="none" stroke="#e8452c" stroke-width="3.5"/>${pk>=0.2&&pk<=30?`<line x1="${X(pk)}" y1="${y1}" x2="${X(pk)}" y2="${y0}" stroke="#eef1fb" stroke-dasharray="4 4"/>`:''}`;
+const C=T-273.15;$('pto').textContent=fmt(C)+'°م ('+fmt(T)+' K)';$('plp').textContent=fmt(pk,pk<1?2:1)+' µm';
+$('plb').textContent=pk<0.4?'فوق البنفسجي':pk<0.7?'المرئي':pk<1?'NIR':pk<2.5?'SWIR':pk<5?'MWIR':pk<8?'بين MWIR و LWIR':pk<15?'LWIR':'أطول من LWIR';
+const ratio=(T/310)**4;$('plr').textContent=ratio>=10?fmt(ratio)+'×':fmt(ratio,2)+'×'}
+$('pt').addEventListener('input',pl);pl();
+/* Lens */
+function ln(){const f=50,u=+$('lu').value,s=1.4,cx=300,cy=150,h=55,xo=cx-u*s,yt=cy-h;$('luo').textContent=u+' ملم';
+let o=`<line x1="0" y1="${cy}" x2="600" y2="${cy}" stroke="#2a3a78"/><ellipse cx="${cx}" cy="${cy}" rx="10" ry="110" fill="#4fc1c6" opacity=".35" stroke="#4fc1c6"/>
+<circle cx="${cx-f*s}" cy="${cy}" r="4" fill="#aab3d6"/><circle cx="${cx+f*s}" cy="${cy}" r="4" fill="#aab3d6"/><text x="${cx+f*s}" y="${cy+20}" fill="#aab3d6" font-size="13" text-anchor="middle">F</text><text x="${cx-f*s}" y="${cy+20}" fill="#aab3d6" font-size="13" text-anchor="middle">F</text>
+<line x1="${xo}" y1="${cy}" x2="${xo}" y2="${yt}" stroke="#f7e463" stroke-width="4"/><path d="M${xo-7} ${yt+10}L${xo} ${yt}L${xo+7} ${yt+10}" fill="none" stroke="#f7e463" stroke-width="4"/>`;
+const ext=(x1,y1,x2,y2,X)=>y1+(y2-y1)*(X-x1)/(x2-x1);
+o+=`<line x1="${xo}" y1="${yt}" x2="${cx}" y2="${yt}" stroke="#e8452c" stroke-width="2"/><line x1="${cx}" y1="${yt}" x2="600" y2="${ext(cx,yt,cx+f*s,cy,600)}" stroke="#e8452c" stroke-width="2"/><line x1="${xo}" y1="${yt}" x2="600" y2="${ext(xo,yt,cx,cy,600)}" stroke="#fab005" stroke-width="2"/>`;
+if(Math.abs(u-f)<0.5){$('lv').textContent='∞';$('lm').textContent='∞';$('lt').textContent='الأشعة تخرج متوازية ولا تتكون صورة'}
+else{const v=1/(1/f-1/u),m=-v/u,xi=cx+v*s,hi=-h*m*-1;const yi=cy+h*(v/u)*(v>0?1:-1)*(v>0?1:1);
+const yImg=cy-(-h*v/u)*-1;const Y=cy+h*v/u;
+if(v>0){const yy=cy+h*v/u;if(xi<600)o+=`<line x1="${xi}" y1="${cy}" x2="${xi}" y2="${Math.min(yy,258)}" stroke="#7fb0ff" stroke-width="4"/>`}
+else{const yy=cy-h*(-v)/u;o+=`<line x1="${cx}" y1="${yt}" x2="${xi}" y2="${yy}" stroke="#e8452c" stroke-dasharray="5 5" stroke-width="1.5"/><line x1="${cx}" y1="${cy}" x2="${xi}" y2="${yy}" stroke="#fab005" stroke-dasharray="5 5" stroke-width="1.5"/><line x1="${xi}" y1="${cy}" x2="${xi}" y2="${Math.max(yy,4)}" stroke="#7fb0ff" stroke-width="4" stroke-dasharray="6 4"/>`}
+$('lv').textContent=(v>0?'':'−')+fmt(Math.abs(v),0)+' ملم';$('lm').textContent=fmt(Math.abs(m),2)+'×';
+$('lt').textContent=v>0?(Math.abs(m)>1?'حقيقية مقلوبة مكبّرة':'حقيقية مقلوبة مصغّرة'):'تخيلية معتدلة مكبّرة'}
+$('lnsvg').innerHTML=o}
+$('lu').addEventListener('input',ln);ln();
+/* FOV */
+const fF=v=>4*75**(v/1000);
+function fv(){const w=+$('fs').value,f=fF(+$('ff').value),d=+$('fd').value,a=2*Math.atan(w/(2*f)),deg=a*180/Math.PI;
+$('ffo').textContent=fmt(f,f<10?1:0)+' ملم';$('fa').textContent=fmt(deg,1)+'°';$('fw').textContent=km(2*d*Math.tan(a/2));
+const L=520,h=Math.min(Math.tan(a/2)*L,100);$('fvsvg').innerHTML=`<path d="M40 110 L${40+L} ${110-h} L${40+L} ${110+h} Z" fill="#4fc1c6" opacity=".25" stroke="#4fc1c6"/><rect x="14" y="96" width="30" height="28" rx="5" fill="#d9def2"/><path d="M${40+L} ${110-h} L${40+L} ${110+h}" stroke="#f7e463" stroke-width="4"/><text x="${40+L-8}" y="${Math.max(110-h-8,14)}" fill="#f7e463" font-size="13" text-anchor="end">العرض المغطى</text><text x="70" y="115" fill="#eef1fb" font-size="15">${fmt(deg,1)}°</text>`}
+['fs','ff','fd'].forEach(i=>$(i).addEventListener('input',fv));fv();
+/* Diffraction */
+function df(){const l=+$('dl').value,N=$('dn').value/10,p=+$('dp').value,d=2.44*l*N;$('dno').textContent='F/'+fmt(N,1);$('dd').textContent=fmt(d,1)+' µm';
+const r=d/p;$('dv').textContent=r<1?'البقعة أصغر من البكسل: الدقة تحددها البكسلات':r<2?'البقعة قريبة من حجم البكسل: توازن جيد':'البقعة أكبر من البكسل: الحيود يحد من التفاصيل';
+const sc=Math.min(160/Math.max(d,p),12);$('dfsvg').innerHTML=`<rect x="${200-p*sc/2}" y="${110-p*sc/2}" width="${p*sc}" height="${p*sc}" fill="none" stroke="#eef1fb" stroke-width="2"/><circle cx="200" cy="110" r="${d*sc/2}" fill="#e8452c" opacity=".45"/><text x="${200+Math.max(d,p)*sc/2+16}" y="100" fill="#e8452c" font-size="14">بقعة الحيود</text><text x="${200+Math.max(d,p)*sc/2+16}" y="124" fill="#eef1fb" font-size="14">مربع البكسل</text>`}
+['dl','dn','dp'].forEach(i=>$(i).addEventListener('input',df));df();
+/* DRI */
+function dr(){const H=+$('drt').value,p=$('drp').value/1000,f=+$('drf').value;$('drfo').textContent=f+' ملم';const R=[['الاكتشاف',2],['التمييز',8],['التعرّف',12.8]].map(([n,k])=>[n,H*f/(k*p)]),mx=R[0][1];
+$('dri').innerHTML=R.map(([n,r])=>`<div><span>${n}</span><div class="bar"><i style="left:0;width:${(r/mx*100).toFixed(1)}%;background:var(--cool)"></i></div><span class="ok" style="white-space:nowrap">${km(r)}</span></div>`).join('')}
+['drt','drp','drf'].forEach(i=>$(i).addEventListener('input',dr));dr();
+/* Laser */
+function lz(){const t=0.1*1000**($('lz').value/1000),R=150*t;$('lzo').textContent=(t<1?fmt(t*1000)+' نانوثانية':fmt(t,t<10?1:0)+' ميكروثانية');$('lzd').textContent=km(R);
+const x=60+Math.min(Math.log10(R/15)/Math.log10(15000/15),1)*480;$('lzsvg').innerHTML=`<rect x="10" y="60" width="44" height="36" rx="6" fill="#8d9bd6"/><line x1="54" y1="70" x2="${x}" y2="70" stroke="#e8452c" stroke-width="3"/><line x1="${x}" y1="88" x2="54" y2="88" stroke="#e8452c" stroke-width="3" stroke-dasharray="6 5"/><rect x="${x}" y="50" width="18" height="56" rx="4" fill="#fab005"/><text x="${(54+x)/2}" y="60" fill="#eef1fb" font-size="13" text-anchor="middle">ذهاب</text><text x="${(54+x)/2}" y="108" fill="#aab3d6" font-size="13" text-anchor="middle">عودة</text>`}
+$('lz').addEventListener('input',lz);lz();
 }
 </script>
 </body>
