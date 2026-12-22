@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل كاميرات وأنظمة المراقبة</title>
+<meta name="claude:search" content="دليل مصوّر باللغة العربية لكاميرات وأنظمة المراقبة، يركّز على كاميرات الأشعة تحت الحمراء ويبدأ من المبادئ الأساسية: الوحدات، والضوء بوصفه موجة، وإشعاع الأجسام الساخنة، والنوافذ الجوية، وآلية استشعار الضوء. يغطي نطاقات المرئي وNIR وSWIR وMWIR وLWIR وتقنيات الحساسات مثل InGaAs والنقاط الكمية وInSb وMCT والميكروبولوميتر، مع رسوم توضيحية وأداة تفاعلية ومسرد للمصطلحات، إضافة إلى أنظمة المراقبة الأخرى كالكاميرات النهارية ومكثفات الرؤية الليلية والرادار والليدار.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--card:#16245a;--ink:#eef1fb;--mut:#aab3d6;--line:#2a3a78;--acc:#f7e463;--hot:#e8452c;--cool:#4fc1c6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em}h1{font-size:clamp(32px,6vw,50px);font-weight:700}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}b{color:var(--acc);font-weight:600}a{color:var(--cool)}
+.en{direction:ltr;unicode-bidi:isolate;color:var(--mut);font-size:.88em;font-weight:400}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.alt{background:var(--bg2)}svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
+.fig{overflow-x:auto}.ltr{direction:ltr}
+.ana{background:var(--card);border-radius:14px;padding:14px 18px;margin:0 0 1em;max-width:70ch}.ana strong{color:var(--cool)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,44px);align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.card{background:var(--card);border-radius:16px;padding:18px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:#08102a;position:sticky;top:0;z-index:5}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;background:var(--card);padding:8px 14px;border-radius:99px;font-size:14px;white-space:nowrap}
+.scroll a:focus-visible,.scroll a:hover{outline:2px solid var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-bottom:20px}.hero p{color:var(--mut);font-size:18px}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 .9em;font-size:17px}.by span{color:var(--acc);font-weight:600}
+.by a{display:inline-flex;align-items:center;gap:6px;background:#0a66c2;color:#fff;text-decoration:none;padding:6px 14px;border-radius:99px;font-size:15px;font-weight:600;min-height:36px}
+.by a:focus-visible,.by a:hover{outline:2px solid var(--acc)}
+.mob{display:none}
+.lad{display:grid;gap:8px;margin-top:6px}
+.lad div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px}
+.lad b{display:grid;place-items:center;height:56px;border-radius:10px;color:#0b1433;font-size:18px}
+.lad p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}.lad small{display:block;color:var(--mut);direction:ltr;text-align:right;font-size:14px}
+.lad .gap{background:none;padding:2px 10px;color:var(--mut);font-size:14px;display:block;text-align:center}
+@media(max-width:640px){.wide{display:none}.mob{display:block}body{font-size:16px}.hero p{font-size:16px}.sm text{font-size:16px}.band{padding-block:28px}.two{gap:18px}.ana{padding:12px 14px}}
+</style>
+<header class="band hero">
+<div class="in">
+<h1>دليل كاميرات وأنظمة المراقبة: من الأشعة تحت الحمراء إلى الرادار</h1>
+<div class="by"><span>إعداد: أسامة الداموك</span><a href="https://www.linkedin.com/in/osama-aldamok/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>LinkedIn</a></div>
+<p>تلتقط كل كاميرا جزءًا محددًا من الضوء. والعين البشرية لا ترى إلا جزءًا صغيرًا منه هو الألوان المعروفة، أما الباقي فلا تراه. تلخّص الخريطة الآتية محتوى الدليل كله، وتشرح الأقسام التالية كل جزء منها خطوة بخطوة.</p>
+<div class="lad mob" aria-label="خريطة النطاقات">
+<div><b style="background:#b9a3ff">UV</b><p>فوق البنفسجي: أقصر من المرئي، ولا تراه العين<small>أقل من 0.4 µm</small></p></div>
+<div><b style="background:linear-gradient(90deg,#3b6fe8,#2fbf71,#f7e463,#e8452c)">مرئي</b><p>ما تراه العين، ومصدره الشمس والإضاءة<small>0.4 – 0.7 µm</small></p></div>
+<div><b style="background:#c76a8a">NIR</b><p>تحت الحمراء القريبة: ضوء منعكس، غالبًا بكشاف لا تراه العين<small>0.7 – 1 µm</small></p></div>
+<div><b style="background:#e0662a">SWIR</b><p>تحت الحمراء قصيرة الموجة: ضوء منعكس يُرى به عبر الضباب الخفيف والزجاج<small>1 – 2.5 µm</small></p></div>
+<span class="gap">منطقة يحجبها الهواء</span>
+<div><b style="background:#f08c00">MWIR</b><p>تحت الحمراء متوسطة الموجة: حرارة شديدة كعوادم المحركات<small>3 – 5 µm</small></p></div>
+<span class="gap">منطقة يحجبها الهواء</span>
+<div><b style="background:#fab005">LWIR</b><p>تحت الحمراء طويلة الموجة: حرارة الأجسام العادية كجسم الإنسان<small>8 – 14 µm</small></p></div>
+</div>
+<div class="fig wide">
+<svg class="ltr" viewBox="0 0 1000 330" role="img" aria-label="خريطة الطيف من المرئي إلى الأشعة تحت الحمراء الطويلة">
+<defs>
+<linearGradient id="vis" x1="0" x2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset=".2" stop-color="#3b6fe8"/><stop offset=".4" stop-color="#2fbf71"/><stop offset=".6" stop-color="#f7e463"/><stop offset=".8" stop-color="#f08c00"/><stop offset="1" stop-color="#e8452c"/></linearGradient>
+<pattern id="hat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0e1740"/><line x1="0" y1="0" x2="0" y2="10" stroke="#24326b" stroke-width="4"/></pattern>
+</defs>
+<rect x="20" y="130" width="960" height="90" rx="10" fill="url(#hat)"/>
+<rect x="86" y="130" width="128" height="90" fill="url(#vis)"/>
+<rect x="214" y="130" width="81" height="90" fill="#9c2c55"/>
+<rect x="295" y="130" width="210" height="90" fill="#c2410c"/>
+<rect x="546" y="130" width="117" height="90" fill="#f08c00"/>
+<rect x="770" y="130" width="128" height="90" fill="#fab005"/>
+<g font-size="17" font-weight="700" text-anchor="middle" fill="#0b1433">
+<text x="150" y="182" fill="#fff">مرئي</text><text x="254" y="182" fill="#fff">NIR</text><text x="400" y="182" fill="#fff">SWIR</text><text x="604" y="182">MWIR</text><text x="834" y="182">LWIR</text></g>
+<g font-size="13" fill="#aab3d6" text-anchor="middle"><text x="53" y="180" font-size="15" font-weight="700" fill="#c9b8ff">UV</text><text x="525" y="180">محجوب</text><text x="716" y="180">محجوب</text></g>
+<g font-size="14" fill="#aab3d6" text-anchor="middle">
+<line x1="20" y1="226" x2="980" y2="226" stroke="#2a3a78"/>
+<text x="86" y="248">0.4</text><text x="214" y="248">0.7</text><text x="295" y="248">1</text><text x="454" y="248">2</text><text x="546" y="248">3</text><text x="663" y="248">5</text><text x="770" y="248">8</text><text x="898" y="248">14</text>
+<text x="500" y="276" font-size="15" fill="#eef1fb">الطول الموجي بالميكرون (µm): الميكرون جزء من ألف من المليمتر</text></g>
+<g font-size="14" fill="#eef1fb" text-anchor="middle">
+<circle cx="117" cy="60" r="22" fill="#f7e463"/><text x="117" y="104">الشمس</text>
+<path d="M590 82 q14-26 0-52 q26 18 14 52z" fill="#e8452c"/><text x="604" y="104">عادم محرك</text>
+<circle cx="830" cy="40" r="10" fill="#4fc1c6"/><rect x="822" y="52" width="16" height="30" rx="7" fill="#4fc1c6"/><text x="830" y="104">جسم الإنسان</text>
+<line x1="117" y1="110" x2="117" y2="128" stroke="#f7e463" stroke-dasharray="3 3"/><line x1="604" y1="110" x2="604" y2="128" stroke="#e8452c" stroke-dasharray="3 3"/><line x1="830" y1="110" x2="830" y2="128" stroke="#4fc1c6" stroke-dasharray="3 3"/></g>
+<g font-size="13" fill="#aab3d6" text-anchor="middle"><text x="254" y="306">ضوء منعكس ←————————————→</text><text x="760" y="306">←———————— حرارة صادرة من الجسم نفسه ————————→</text></g>
+</svg>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="أقسام الدليل">
+<a href="#units">الوحدات</a><a href="#wave">١ الضوء موجة</a><a href="#heat">٢ الحرارة ضوء</a><a href="#see">٣ منعكس أم صادر</a><a href="#air">٤ النوافذ الجوية</a><a href="#detect">٥ كيف يستشعر الحساس</a><a href="#cool">٦ التبريد</a><a href="#types">الأنواع الخمسة</a><a href="#tech">تقنيات الحساسات</a><a href="#qd">النقاط الكمية</a><a href="#lab">تجربة تفاعلية</a><a href="#surv">أنظمة المراقبة</a><a href="#sum">الخلاصة</a><a href="#gloss">المصطلحات</a>
+</nav>
+
+<style>.u .big{font-size:30px;font-weight:700;color:var(--acc);direction:ltr;display:block;line-height:1.3}.u p{margin:0;font-size:16px}</style>
+<section class="band" id="units">
+<div class="in">
+<h2>قبل البدء: أربع وحدات ستتكرر</h2>
+<p>تظهر في هذا الدليل وحدات قياس قد لا تكون مألوفة، وهذا معناها ببساطة:</p>
+<div class="cards u">
+<div class="card"><span class="big">µm</span><h3>الميكرون <span class="en">Micrometer</span></h3><p>وحدة طول تساوي جزءًا من ألف من المليمتر. سُمك شعرة الإنسان نحو 70 ميكرونًا. نقيس بها طول موجة الضوء.</p></div>
+<div class="card"><span class="big">nm</span><h3>النانومتر <span class="en">Nanometer</span></h3><p>جزء من ألف من الميكرون، أي أصغر منه بألف مرة. نقيس به حجم الحبيبات الدقيقة جدًا.</p></div>
+<div class="card"><span class="big">eV</span><h3>الإلكترون فولت <span class="en">Electron-volt</span></h3><p>وحدة لقياس الطاقة الصغيرة جدًا، مثل طاقة حبة الضوء الواحدة. كلما كبر الرقم كانت الطاقة أعلى.</p></div>
+<div class="card"><span class="big">K</span><h3>الكلفن <span class="en">Kelvin</span></h3><p>مقياس حرارة يبدأ من أبرد درجة ممكنة. للتحويل: الكلفن = الدرجة المئوية + 273. فـ 37°م تساوي 310 كلفن تقريبًا.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="wave">
+<div class="in two">
+<div>
+<h2>١. الضوء موجة</h2>
+<p>إذا أمسكت طرف حبل وهززته، تتكون على الحبل موجات تتحرك. ويمكن وصف هذه الموجات بأمرين:</p>
+<p><b>الطول الموجي</b> <span class="en">Wavelength</span>: المسافة بين قمتين متتاليتين.<br><b>التردد</b> <span class="en">Frequency</span>: عدد الموجات التي تمر في الثانية الواحدة.</p>
+<div class="ana"><strong>تشبيه مبسّط:</strong> إذا هززت الحبل بسرعة تتقارب الموجات وتحتاج إلى جهد أكبر، أي طاقة أعلى. وإذا هززته ببطء تتباعد الموجات وتحتاج إلى طاقة أقل.</div>
+<p>الضوء موجات من هذا النوع لكنها غير مرئية الحركة وبالغة الصغر. ولا يختلف الضوء الأزرق عن الأحمر أو عن الأشعة تحت الحمراء إلا في <b>طول الموجة</b>. ترى العين الأطوال من 0.4 إلى 0.7 ميكرون فقط، وما كان أطول من اللون الأحمر يسمى <b>الأشعة تحت الحمراء</b> <span class="en">Infrared – IR</span>.</p>
+<p>ويتكون الضوء من حبيبات صغيرة جدًا من الطاقة تسمى <b>الفوتونات</b> <span class="en">Photons</span>. وطاقة الفوتون الواحد بوحدة الإلكترون فولت تساوي تقريبًا: <b>1.24 ÷ الطول الموجي بالميكرون</b>. أي كلما طالت الموجة قلّت طاقة الفوتون.</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 500 300" class="ltr sm" role="img" aria-label="ثلاث موجات بأطوال مختلفة">
+<g fill="none" stroke-width="4" stroke-linecap="round">
+<path d="M20 60 q12.5 -40 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" stroke="#3b6fe8"/>
+<path d="M20 150 q25 -40 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#e8452c"/>
+<path d="M20 240 q55 -40 110 0 t110 0 t110 0 t110 0" stroke="#fab005"/>
+</g>
+<g font-size="15" fill="#eef1fb"><text x="20" y="100">الأزرق: موجة قصيرة وطاقة عالية</text><text x="20" y="190">الأحمر: موجة أطول</text><text x="20" y="282">تحت الأحمر: أطول وطاقة أقل</text></g>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="band" id="heat">
+<div class="in two">
+<div class="fig">
+<svg viewBox="0 0 500 320" class="ltr sm" role="img" aria-label="منحنيات إشعاع الأجسام عند درجات حرارة مختلفة">
+<line x1="40" y1="270" x2="480" y2="270" stroke="#2a3a78"/><line x1="40" y1="20" x2="40" y2="270" stroke="#2a3a78"/>
+<g fill="none" stroke-width="4">
+<path d="M45 268 C70 40 95 30 140 120 S260 255 470 266" stroke="#f7e463"/>
+<path d="M60 269 C120 150 160 110 200 140 S330 250 470 262" stroke="#e8452c"/>
+<path d="M90 269 C200 230 260 205 330 215 S430 245 470 252" stroke="#4fc1c6"/>
+</g>
+<g font-size="14"><text x="110" y="35" fill="#f7e463">الشمس ~5500°م: الذروة 0.5</text><text x="200" y="125" fill="#e8452c">معدن 500°م: الذروة 3.7</text><text x="270" y="198" fill="#4fc1c6">إنسان 37°م: الذروة 9.3</text></g>
+<g font-size="13" fill="#aab3d6" text-anchor="middle"><text x="260" y="296">الطول الموجي بالميكرون ← (رسم توضيحي)</text></g>
+<text x="18" y="150" font-size="13" fill="#aab3d6" transform="rotate(-90 18 150)" text-anchor="middle">قوة الإشعاع</text>
+</svg>
+</div>
+<div>
+<h2>٢. كل جسم ساخن يُصدر ضوءًا، وإن لم نره</h2>
+<p>عند تسخين قطعة حديد على النار تتوهج أولًا بلون أحمر داكن، ثم برتقالي، ثم أبيض. فكلما ارتفعت الحرارة صار الضوء الأقوى الصادر منها (ويسمى <b>الذروة</b>) بموجات أقصر.</p>
+<p>وقبل أن يتوهج الحديد، عند 200°م مثلًا، يُصدر ضوءًا أيضًا، لكن بموجات أطول من أن تراها العين. وجسم الإنسان عند 37°م يُصدر بدوره ضوءًا غير مرئي تقع ذروته قرب 9 ميكرون. وهذا الضوء غير المرئي هو ما نشعر به حرارةً.</p>
+<div class="ana"><strong>قاعدة تقريبية</strong> <span class="en">Wien's law</span>: موقع الذروة بالميكرون = 2898 ÷ درجة الحرارة بالكلفن. فلجسم الإنسان: 2898 ÷ 310 ≈ 9.3 ميكرون.</div>
+<p>وهنا سر الكاميرا الحرارية: فهي لا تحتاج إلى شمس ولا إلى إضاءة، لأن الشيء المراد تصويره هو نفسه مصدر الضوء.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="see">
+<div class="in">
+<h2>٣. طريقتان للرؤية: ضوء منعكس أو حرارة صادرة</h2>
+<p>هذه أهم فكرة تميّز أنواع الكاميرات. فبعضها يلتقط الضوء الذي <b>يرتد</b> عن الأشياء كما تفعل العين، وبعضها يلتقط الحرارة التي <b>تخرج</b> من الأشياء نفسها.</p>
+<div class="cards">
+<div class="card">
+<svg viewBox="0 0 320 170" class="ltr sm" role="img" aria-label="ضوء الشمس يرتد عن جسم نحو الكاميرا">
+<circle cx="40" cy="40" r="22" fill="#f7e463"/>
+<rect x="140" y="110" width="50" height="50" rx="6" fill="#4b5fa8"/><rect x="140" y="110" width="50" height="10" fill="#6d82cf"/>
+<path d="M60 55 L150 110" stroke="#f7e463" stroke-width="3" marker-end="url(#a1)"/>
+<path d="M185 112 L262 72" stroke="#c2410c" stroke-width="3" marker-end="url(#a2)"/>
+<rect x="262" y="52" width="44" height="32" rx="5" fill="#d9def2"/><circle cx="270" cy="68" r="8" fill="#0b1433"/>
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f7e463"/></marker><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+</svg>
+<h3>ضوء منعكس: المرئي و NIR و SWIR</h3>
+<p>يحتاج إلى مصدر ضوء، كالشمس أو القمر أو ضوء النجوم أو كشاف. والصورة تشبه الصورة العادية (بالأبيض والأسود غالبًا)، فيمكن معها التعرف على الوجوه وقراءة الكتابة.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 320 170" class="ltr sm" role="img" aria-label="جسم ساخن يُصدر حرارة نحو الكاميرا">
+<rect x="100" y="100" width="60" height="60" rx="8" fill="#e8452c"/><rect x="100" y="100" width="60" height="12" fill="#ff7a5c"/>
+<g fill="none" stroke="#fab005" stroke-width="3"><path d="M110 90 q8-12 0-24 q-8-12 0-24"/><path d="M130 90 q8-12 0-24 q-8-12 0-24"/><path d="M150 90 q8-12 0-24 q-8-12 0-24"/></g>
+<path d="M165 120 L262 75" stroke="#fab005" stroke-width="3" marker-end="url(#a3)"/>
+<rect x="262" y="52" width="44" height="32" rx="5" fill="#d9def2"/><circle cx="270" cy="68" r="8" fill="#0b1433"/>
+<text x="30" y="40" font-size="14" fill="#aab3d6">ظلام تام</text>
+<defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fab005"/></marker></defs>
+</svg>
+<h3>حرارة صادرة: MWIR و LWIR</h3>
+<p>لا تحتاج إلى أي إضاءة، وتعمل في الظلام التام، وتسمى <b>الكاميرات الحرارية</b> <span class="en">Thermal cameras</span>. صورتها خريطة حرارة: يظهر الساخن واضحًا والبارد داكنًا، لكن يصعب معها قراءة لوحة أو تمييز ملامح الوجه.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="air">
+<div class="in">
+<h2>٤. الهواء لا يُمرّر كل أنواع الضوء</h2>
+<p>يحتوي الهواء على بخار الماء وغازات أخرى تمتص بعض أطوال الموجات فلا تصل بعيدًا. لذلك صُممت الكاميرات لتعمل في الأطوال التي يمرّرها الهواء، وتسمى هذه الأطوال <b>النوافذ الجوية</b> <span class="en">Atmospheric windows</span>. وهذا سبب المناطق "المحجوبة" بين الأنواع في الخريطة أعلاه.</p>
+<div class="lad mob">
+<div><b style="background:#4fc1c6">١</b><p>النافذة الأولى: المرئي و NIR و SWIR، ويمتص الماء جزءًا منها عند 1.4 و1.9 ميكرون<small>0.4 – 2.5 µm</small></p></div>
+<div><b style="background:#4fc1c6">٢</b><p>النافذة الثانية: MWIR<small>3 – 5 µm</small></p></div>
+<span class="gap">من 5 إلى 8 ميكرون يحجبه بخار الماء</span>
+<div><b style="background:#4fc1c6">٣</b><p>النافذة الثالثة: LWIR<small>8 – 14 µm</small></p></div>
+</div>
+<div class="fig wide">
+<svg viewBox="0 0 1000 200" class="ltr" role="img" aria-label="نفاذية الغلاف الجوي بحسب الطول الموجي">
+<rect x="20" y="20" width="960" height="140" fill="#0e1740"/>
+<path d="M20 160 L60 160 L86 40 L330 38 L345 120 L360 45 L405 45 L425 135 L445 50 L505 60 L520 158 L546 60 L575 45 L640 50 L663 150 L700 158 L770 60 L800 40 L870 45 L898 120 L960 155 L980 160 Z" fill="#4fc1c6" opacity=".85"/>
+<g font-size="14" fill="#eef1fb" text-anchor="middle"><text x="200" y="80">النافذة الأولى: مرئي + NIR + SWIR</text><text x="604" y="80">النافذة الثانية: MWIR</text><text x="834" y="80">النافذة الثالثة: LWIR</text></g>
+<g font-size="13" fill="#aab3d6" text-anchor="middle"><text x="350" y="185">1.4</text><text x="425" y="185">1.9 (يمتصه الماء)</text><text x="716" y="185">من 5 إلى 8: يحجبه بخار الماء</text></g>
+</svg>
+</div>
+<p style="margin-top:1em">وأمر آخر مهم: <b>الزجاج العادي</b> يمرّر الضوء المرئي و SWIR لكنه يحجب الأشعة الحرارية. لذلك تُصنع عدسات الكاميرات الحرارية من مادة خاصة اسمها <b>الجرمانيوم</b> <span class="en">Germanium</span> وهي مرتفعة الثمن. ولذلك أيضًا لا ترى الكاميرا الحرارية ما خلف نافذة زجاجية، في حين تراه كاميرا SWIR.</p>
+</div>
+</section>
+
+<section class="band alt" id="detect">
+<div class="in two">
+<div>
+<h2>٥. كيف يستشعر الحساس الضوء؟</h2>
+<p>الحساس هو الجزء الإلكتروني في الكاميرا الذي يحوّل الضوء إلى إشارة كهربائية، مثل "شبكية العين" في الكاميرا. ويُصنع من مادة تسمى <b>شبه موصل</b> <span class="en">Semiconductor</span>، وهي المواد نفسها التي تُصنع منها الشرائح الإلكترونية.</p>
+<p>داخل هذه المادة إلكترونات ساكنة، ولكي يتحرك الإلكترون ويتولد تيار كهربائي يجب أن يكتسب قدرًا معينًا من الطاقة. يسمى هذا القدر <b>فجوة الطاقة</b> <span class="en">Band gap</span>، ونرمز له بـ Eg.</p>
+<div class="ana"><strong>تشبيه مبسّط:</strong> تخيّل كرة أسفل درجة سلّم. إن دفعتها بقوة كافية صعدت الدرجة، وإن كانت الدفعة أضعف من ارتفاع الدرجة عادت إلى مكانها مهما كررت. فالفوتون هو الدفعة، وارتفاع الدرجة هو فجوة الطاقة.</div>
+<p>لذلك لكل مادة <b>حد أقصى لطول الموجة</b> الذي تستشعره، ويُحسب تقريبًا: 1.24 ÷ فجوة الطاقة. فالسيليكون، وهو مادة حساسات كاميرات الهواتف، فجوته 1.12 إلكترون فولت، فلا يستشعر ما هو أطول من 1.1 ميكرون تقريبًا. ولهذا لا ترى كاميرا الهاتف نطاق SWIR ولا الحرارة.</p>
+<p>والحل استخدام مواد ذات <b>درجة سلّم أقصر</b>، فكلما انخفضت الدرجة استشعرت المادة موجات أطول.</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 460 330" class="ltr sm" role="img" aria-label="ارتفاع فجوة الطاقة لمواد مختلفة">
+<g font-size="14" fill="#eef1fb" text-anchor="middle">
+<rect x="30" y="270" width="400" height="14" fill="#2a3a78"/>
+<rect x="40" y="70" width="80" height="200" fill="#3b4fd8"/><text x="80" y="60">سيليكون</text><text x="80" y="170" fill="#fff">1.12 eV</text><text x="80" y="305" fill="#aab3d6">حتى 1.1 µm</text>
+<rect x="140" y="136" width="80" height="134" fill="#c2410c"/><text x="180" y="126">InGaAs</text><text x="180" y="205" fill="#fff">0.75</text><text x="180" y="305" fill="#aab3d6">حتى 1.7 µm</text>
+<rect x="240" y="228" width="80" height="42" fill="#f08c00"/><text x="280" y="218">InSb</text><text x="280" y="255" fill="#0b1433">0.23</text><text x="280" y="305" fill="#aab3d6">حتى 5.5 µm</text>
+<rect x="340" y="253" width="80" height="17" fill="#fab005"/><text x="380" y="243">MCT</text><text x="380" y="305" fill="#aab3d6">حتى ~14 µm</text>
+<circle cx="80" cy="262" r="7" fill="#f7e463"/><path d="M80 255 L80 80" stroke="#f7e463" stroke-dasharray="4 4"/>
+</g>
+<text x="230" y="24" font-size="15" fill="#aab3d6" text-anchor="middle">درجة أقصر ← موجات أطول</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="band" id="cool">
+<div class="in two">
+<div class="fig">
+<svg viewBox="0 0 460 260" class="ltr sm" role="img" aria-label="حساس داخل حاوية مبرّدة بمبرّد ستيرلنغ">
+<rect x="60" y="40" width="200" height="170" rx="18" fill="#1c2c6b" stroke="#4fc1c6" stroke-width="3"/>
+<rect x="120" y="100" width="80" height="50" rx="6" fill="#4fc1c6"/><text x="160" y="130" font-size="14" text-anchor="middle" fill="#0b1433">الحساس</text>
+<text x="160" y="72" font-size="13" text-anchor="middle" fill="#aab3d6">−196°م (77 K)</text>
+<rect x="270" y="95" width="140" height="60" rx="10" fill="#5b6aa8"/><circle cx="300" cy="125" r="16" fill="#8d9bd6"/><circle cx="370" cy="125" r="16" fill="#8d9bd6"/>
+<line x1="260" y1="125" x2="270" y2="125" stroke="#eef1fb" stroke-width="6"/>
+<text x="340" y="180" font-size="14" text-anchor="middle" fill="#eef1fb">مبرّد ستيرلنغ</text>
+<path d="M20 125 L58 125" stroke="#fab005" stroke-width="3"/><text x="30" y="110" font-size="13" fill="#fab005">IR</text>
+</svg>
+</div>
+<div>
+<h2>٦. لماذا تحتاج بعض الكاميرات إلى تبريد شديد؟</h2>
+<p>إذا كانت فجوة الطاقة صغيرة جدًا، كما في المادتين InSb و MCT، تكفي <b>حرارة الحساس نفسه</b> لتحريك الإلكترونات دون أي ضوء. فيتولد تيار كهربائي غير مرغوب يسمى <b>التيار المظلم</b> <span class="en">Dark current</span>، وتظهر في الصورة حبيبات وتشويش تسمى <b>الضوضاء</b> <span class="en">Noise</span>.</p>
+<div class="ana"><strong>تشبيه مبسّط:</strong> كمن يحاول سماع همسة في غرفة مزدحمة بالأصوات؛ لا بد من إسكات الغرفة أولًا. والتبريد هو إسكات "ضجيج" الحرارة داخل الحساس.</div>
+<p>لذلك تُزوَّد كاميرات MWIR والكاميرات الحرارية عالية الأداء بجهاز تبريد صغير يسمى <b>مبرّد ستيرلنغ</b> <span class="en">Stirling cryocooler</span>، يعمل بمكابس صغيرة ويبرّد الحساس إلى نحو 196 درجة تحت الصفر. وهذا الجهاز له عمر تشغيلي محدد ويحتاج إلى صيانة، ويرفع ثمن الكاميرا ووزنها.</p>
+<p>أما كاميرات SWIR فيكفيها تبريد بسيط بقطعة كهربائية صغيرة تسمى <b>خلية بلتيير</b> <span class="en">Peltier</span>، أو لا تحتاج إلى تبريد. والكاميرا الحرارية الاقتصادية (الميكروبولوميتر) لا تحتاج إلى أي تبريد.</p>
+</div>
+</div>
+</section>
+
+<style>
+.types{display:grid;gap:16px}.t{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;background:var(--card);border-radius:16px;padding:18px;align-items:start}
+.t .sw{border-radius:12px;padding:14px;color:#0b1433;font-weight:700;font-size:22px;min-height:100%}.t .sw small{display:block;font-size:14px;font-weight:600}.t .sw i{display:block;font-style:normal;font-size:14px;font-weight:600;direction:ltr;text-align:right}
+.t dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px 18px;margin:8px 0 0}.t dt{color:var(--mut);font-size:14px}.t dd{margin:0 0 6px}
+@media(max-width:600px){.t{grid-template-columns:1fr;gap:10px;padding:14px}.t .sw{min-height:0}.t dl{grid-template-columns:5.5em minmax(0,1fr);gap:8px 12px;font-size:15px}.t dt{padding-top:2px}.t dd{margin:0}}
+</style>
+<section class="band alt" id="types">
+<div class="in">
+<h2>الأنواع الخمسة وما يلتقطه كل منها</h2>
+<p>بعد هذه الأساسيات يتضح أن كل نوع مما يلي ما هو إلا جزء من الخريطة، يقابله حساس مناسب له. والأسماء المختصرة مأخوذة من الإنجليزية، وشرحها مع كل نوع.</p>
+<div class="types" id="tlist"></div>
+</div>
+</section>
+
+<style>.sens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}.sens div{background:var(--card);border-radius:14px;padding:14px 16px}.sens h3{margin:0 0 2px;color:var(--acc)}.sens .nm{color:var(--mut);font-size:14px;margin:0 0 8px}.sens dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}.sens dt{color:var(--mut)}.sens dd{margin:0}</style>
+<section class="band" id="tech">
+<div class="in">
+<h2>تقنيات الحساسات: عائلتان رئيستان</h2>
+<div class="two" style="align-items:start">
+<div>
+<h3>العائلة الأولى: الحساسات الفوتونية <span class="en">Photon detectors</span></h3>
+<p>كل فوتون يصطدم بالحساس يحرّك إلكترونًا فيتولد تيار كهربائي. وهي سريعة وشديدة الحساسية، وتعمل وفق فكرة "درجة السلّم" المشروحة سابقًا.</p>
+<h3>العائلة الثانية: الحساسات الحرارية <span class="en">Microbolometer</span></h3>
+<p>لا تعدّ هذه الحساسات الفوتونات، بل تعتمد على <b>غشاء رقيق جدًا</b> معلّق فوق الدائرة الإلكترونية. تُسخّن الأشعة الغشاء قليلًا فتتغير قدرته على توصيل الكهرباء (مقاومته)، ويُقاس هذا التغيير ليُحوَّل إلى صورة.</p>
+<div class="ana"><strong>تشبيه مبسّط:</strong> كل نقطة في الصورة (<span class="en">Pixel</span>) فيها ميزان حرارة مجهري معلّق كالجسر، معزول عن القاعدة حتى يسخن ويبرد بسرعة.</div>
+</div>
+<div class="fig">
+<svg viewBox="0 0 440 280" class="ltr sm" role="img" aria-label="بكسل ميكروبولوميتر: غشاء معلق على ساقين">
+<rect x="40" y="210" width="360" height="40" fill="#2a3a78"/><text x="220" y="236" font-size="14" text-anchor="middle" fill="#eef1fb">الدائرة الإلكترونية</text>
+<rect x="80" y="130" width="14" height="80" fill="#8d9bd6"/><rect x="346" y="130" width="14" height="80" fill="#8d9bd6"/>
+<rect x="80" y="118" width="280" height="16" rx="4" fill="#e8452c"/>
+<text x="220" y="108" font-size="14" text-anchor="middle" fill="#eef1fb">غشاء يمتص الحرارة</text>
+<text x="220" y="180" font-size="13" text-anchor="middle" fill="#aab3d6">فراغ عازل</text>
+<g stroke="#fab005" stroke-width="3" fill="none"><path d="M150 20 L170 100"/><path d="M220 20 L220 100"/><path d="M290 20 L270 100"/></g>
+<text x="330" y="30" font-size="14" fill="#fab005">حرارة</text>
+</svg>
+</div>
+</div>
+<div class="sens" id="ttab"></div>
+</div>
+</section>
+
+<section class="band alt" id="qd">
+<div class="in two">
+<div>
+<h2>النقاط الكمية: الحجم يحدد ما تراه</h2>
+<p><b>النقطة الكمية</b> <span class="en">Quantum Dot</span> حبيبة متناهية الصغر من مادة شبه موصلة، قطرها بضعة نانومترات فقط، أي أصغر من سُمك الشعرة بعشرات الآلاف من المرات. وعند هذا الحجم الصغير جدًا يحدث أمر مدهش: <b>تتغير فجوة الطاقة بتغير حجم الحبيبة</b>.</p>
+<div class="ana"><strong>تشبيه مبسّط:</strong> وتر العود أو الجيتار؛ الوتر القصير يعطي صوتًا حادًا، والطويل يعطي صوتًا غليظًا. وكذلك الحبيبة الصغيرة تستشعر موجات أقصر، والحبيبة الكبيرة تستشعر موجات أطول.</div>
+<p>وبذلك يمكن من المادة نفسها <b>ضبط</b> الحساس على النطاق المطلوب بمجرد التحكم في حجم الحبيبات أثناء التصنيع.</p>
+<p>والميزة الثانية أن هذه الحبيبات تُحضّر على هيئة <b>سائل</b> يُطلى مباشرة فوق شريحة سيليكون رخيصة، بينما تحتاج مادة InGaAs إلى تصنيع معقد في أجهزة خاصة ثم تُركّب على الشريحة، ولهذا ثمنها مرتفع.</p>
+<p>أما عيبها الحالي فهو أن جودة صورتها ما تزال أقل من InGaAs في التطبيقات التي تتطلب أعلى أداء، وإن كان الفارق يتقلص باستمرار.</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 440 340" class="ltr sm" role="img" aria-label="نقاط كمية بأحجام مختلفة تستشعر أطوالًا موجية مختلفة">
+<defs><radialGradient id="g1" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<g text-anchor="middle" font-size="14" fill="#eef1fb">
+<circle cx="70" cy="110" r="22" fill="#3b6fe8"/><circle cx="70" cy="110" r="22" fill="url(#g1)"/><text x="70" y="170">صغيرة</text><text x="70" y="190" fill="#aab3d6">~0.9 µm</text>
+<circle cx="190" cy="110" r="38" fill="#c2410c"/><circle cx="190" cy="110" r="38" fill="url(#g1)"/><text x="190" y="170">متوسطة</text><text x="190" y="190" fill="#aab3d6">~1.3 µm</text>
+<circle cx="340" cy="110" r="58" fill="#f08c00"/><circle cx="340" cy="110" r="58" fill="url(#g1)"/><text x="340" y="190">كبيرة</text><text x="340" y="210" fill="#aab3d6">~1.8 µm</text>
+<text x="220" y="30" fill="#aab3d6">المادة نفسها بأحجام مختلفة</text>
+</g>
+<rect x="40" y="255" width="360" height="22" fill="#c2410c" opacity=".85"/><text x="220" y="271" font-size="13" text-anchor="middle" fill="#fff">طبقة نقاط كمية مطلية</text>
+<rect x="40" y="277" width="360" height="40" fill="#3b4fd8"/><text x="220" y="302" font-size="13" text-anchor="middle" fill="#fff">شريحة سيليكون عادية</text>
+</svg>
+</div>
+</div>
+</section>
+
+<style>
+.lab{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.num{font-size:clamp(28px,4vw,40px);font-weight:700;color:var(--acc);direction:ltr;display:inline-block}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);direction:ltr}
+input[type=range]:focus-visible{outline:2px solid var(--acc)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:12px 0 18px}
+.read div{background:var(--bg2);border-radius:12px;padding:12px}.read span{display:block;color:var(--mut);font-size:14px}
+.det{display:grid;gap:8px}.det div{display:grid;grid-template-columns:140px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+.bar{height:14px;border-radius:7px;background:var(--bg2);position:relative;overflow:hidden;direction:ltr}.bar i{position:absolute;top:0;bottom:0;border-radius:7px}
+.ok{color:var(--cool);font-weight:600}.no{color:var(--mut)}
+@media(max-width:600px){.det div{grid-template-columns:100px minmax(0,1fr) 60px;font-size:14px}}
+</style>
+<section class="band" id="lab">
+<div class="in">
+<h2>تجربة تفاعلية: غيّر طول الموجة</h2>
+<p>حرّك المؤشر لترى النطاق الذي تقع فيه الموجة، وطاقة الفوتون، والأشياء التي يكون إشعاعها أقوى عند هذه الموجة، والحساسات التي تستطيع التقاطها.</p>
+<div class="lab">
+<label for="wl">طول الموجة: <span class="num" id="wlv">2.1 µm</span></label>
+<input type="range" id="wl" min="0" max="1000" value="450" aria-label="طول الموجة">
+<div class="read">
+<div><span>النطاق</span><strong id="rb"></strong></div>
+<div><span>طاقة الفوتون</span><strong id="re" class="ltr"></strong></div>
+<div><span>أشياء يكون إشعاعها أقوى هنا</span><strong id="rt"></strong></div>
+<div><span>الهواء والزجاج</span><strong id="ra"></strong></div>
+</div>
+<div class="det" id="det"></div>
+<p style="font-size:14px;color:var(--mut);margin:14px 0 0">يبيّن كل شريط مدى الموجات التي يلتقطها الحساس، ويشير الخط الأصفر إلى موضع المؤشر. القيم تقريبية.</p>
+</div>
+</div>
+</section>
+
+<style>
+.grp{margin:26px 0 10px;color:var(--cool)}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.sv .card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.sv svg{width:64px;height:64px}.sv h3{margin:0 0 4px;font-size:18px}.sv p{margin:0;font-size:15px}.sv .tag{display:inline-block;margin-top:8px;font-size:13px;color:var(--mut)}
+.fuse{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,44px);align-items:center;margin-top:30px}
+</style>
+<section class="band alt" id="surv">
+<div class="in">
+<h2>ما وراء الأشعة تحت الحمراء: أنظمة المراقبة الأخرى</h2>
+<p>ليست كل الكاميرات تعمل بالأشعة تحت الحمراء؛ فكاميرا الهاتف ومعظم كاميرات المراقبة تعمل بالضوء المرئي. وتعتمد أنظمة المراقبة على أنواع متعددة من الكاميرات والحساسات، لكل منها نقاط قوة وضعف.</p>
+<h3 class="grp">أولًا: كاميرات الضوء المرئي والقريب منه</h3>
+<div class="sv" id="sv1"></div>
+<h3 class="grp">ثانيًا: كاميرات بنطاقات أخرى</h3>
+<div class="sv" id="sv2"></div>
+<h3 class="grp">ثالثًا: حساسات مراقبة ليست كاميرات</h3>
+<div class="sv" id="sv3"></div>
+<div class="fuse">
+<div>
+<h2>دمج الحساسات <span class="en">Sensor fusion</span></h2>
+<p>لا يكفي نوع واحد لكل الظروف؛ فالكاميرا النهارية تتعطل في الظلام، والحرارية لا تميّز الوجوه، والرادار لا يعطي صورة واضحة. لذلك تجمع الأنظمة المتقدمة عدة حساسات في برج أو رأس واحد.</p>
+<p>والتسلسل المعتاد: يكتشف <b>الرادار</b> وجود هدف من مسافة بعيدة، فتتجه إليه <b>الكاميرا الحرارية</b> لتؤكد أنه إنسان أو مركبة، ثم تُقرّبه <b>الكاميرا النهارية</b> للتعرف على التفاصيل، ويقيس <b>محدد المدى بالليزر</b> بُعده بدقة.</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 440 340" class="ltr sm" role="img" aria-label="برج مراقبة يجمع عدة حساسات">
+<rect x="200" y="150" width="40" height="170" fill="#3a4a8a"/><rect x="150" y="315" width="140" height="14" rx="4" fill="#2a3a78"/>
+<rect x="140" y="60" width="160" height="90" rx="12" fill="#5b6aa8"/>
+<rect x="152" y="74" width="62" height="28" rx="6" fill="#d9def2"/><circle cx="166" cy="88" r="9" fill="#0b1433"/>
+<rect x="226" y="74" width="62" height="28" rx="6" fill="#fab005"/><circle cx="240" cy="88" r="9" fill="#0b1433"/>
+<rect x="152" y="110" width="62" height="28" rx="6" fill="#e8452c"/><circle cx="166" cy="124" r="6" fill="#0b1433"/>
+<path d="M196 30 q24-26 48 0" fill="none" stroke="#4fc1c6" stroke-width="4"/><rect x="214" y="30" width="12" height="30" fill="#4fc1c6"/>
+<rect x="226" y="110" width="62" height="28" rx="6" fill="#2a3a78"/>
+<g font-size="14" fill="#eef1fb"><text x="20" y="92">نهارية</text><text x="320" y="92">حرارية</text><text x="20" y="128">ليزر</text><text x="270" y="24">رادار</text></g>
+<g stroke="#aab3d6" stroke-dasharray="3 3"><line x1="66" y1="88" x2="150" y2="88"/><line x1="290" y1="88" x2="316" y2="88"/><line x1="56" y1="124" x2="150" y2="124"/><line x1="250" y1="28" x2="266" y2="20"/></g>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sum">
+<div class="in">
+<h2>الخلاصة: سطر لكل نوع</h2>
+<div class="cards" id="slist"></div>
+<p style="margin-top:22px">مثال للتطبيق: عبارة "كاميرا SWIR بتقنية النقاط الكمية" تعني كاميرا تلتقط الضوء المنعكس في نطاق SWIR، فترى عبر الضباب الخفيف والزجاج وتلتقط أشعة الليزر، وقد استُخدمت فيها طبقة من النقاط الكمية مطلية على شريحة سيليكون بدلًا من حساس InGaAs مرتفع الثمن.</p>
+</div>
+</section>
+
+<style>.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px;margin:0}.gl div{border-bottom:1px solid var(--line);padding:10px 0}.gl dt{font-weight:600}.gl dd{margin:2px 0 0;color:var(--mut);font-size:15px}</style>
+<section class="band alt" id="gloss">
+<div class="in">
+<h2>مسرد المصطلحات والاختصارات</h2>
+<dl class="gl" id="glist"></dl>
+<p style="color:var(--mut);font-size:15px;margin-top:28px">إعداد: أسامة الداموك · <a href="https://www.linkedin.com/in/osama-aldamok/" target="_blank" rel="noopener">LinkedIn</a></p>
+</div>
+</section>
+
+<script>
+{
+const T=[
+{n:'المرئي',e:'Visible',r:'0.4 – 0.7 µm',bg:'linear-gradient(90deg,#3b6fe8,#2fbf71,#f7e463,#e8452c)',see:'ما تراه العين البشرية.',src:'ضوء منعكس، ويحتاج إلى إضاءة.',sen:'سيليكون CMOS، وهو حساس كاميرات الهواتف',cool:'لا',use:'الكاميرات العادية والمراقبة في النهار.',lim:'لا يرى في الظلام ولا عبر الضباب أو الدخان.'},
+{n:'تحت الحمراء القريبة',e:'NIR: Near Infrared',r:'0.7 – 1.0 µm',bg:'#c76a8a',see:'ضوء غير مرئي قريب من الأحمر، وتظهر فيه النباتات فاتحة جدًا.',src:'ضوء منعكس، وغالبًا مع كشاف لا تراه العين.',sen:'سيليكون CMOS دون المرشّح الذي يحجب هذا الضوء',cool:'لا',use:'كاميرات المراقبة الليلية المزودة بكشاف، والتعرّف على الوجه في الهواتف.',lim:'رخيص لكنه يحتاج إلى إضاءة، ومداه قصير.'},
+{n:'تحت الحمراء قصيرة الموجة',e:'SWIR: Short-Wave Infrared',r:'0.9 – 2.5 µm',bg:'#e0662a',see:'يرى عبر الضباب والدخان الخفيفين والزجاج، ويلتقط أشعة الليزر المستخدمة في تحديد الأهداف.',src:'ضوء منعكس، ويستفيد من التوهج الخافت للسماء ليلًا.',sen:'InGaAs أو النقاط الكمية',cool:'بسيط أو لا يحتاج',use:'رصد ليزر تحديد الأهداف، وفحص الأغذية والمنتجات، وفرز المواد، والرؤية عبر الضباب.',lim:'أغلى من الكاميرا العادية، والصورة بالأبيض والأسود.'},
+{n:'تحت الحمراء متوسطة الموجة',e:'MWIR: Mid-Wave Infrared',r:'3 – 5 µm',bg:'#f08c00',see:'الأشياء شديدة الحرارة: عوادم المحركات والطائرات والصواريخ.',src:'حرارة صادرة.',sen:'InSb أو MCT أو T2SL',cool:'نعم، تبريد شديد بمبرّد ستيرلنغ',use:'أنظمة البحث عن الأهداف وتتبعها، وتوجيه الصواريخ، والمراقبة لمسافات بعيدة.',lim:'مرتفع الثمن والوزن، وللمبرّد عمر تشغيلي محدد.'},
+{n:'تحت الحمراء طويلة الموجة',e:'LWIR: Long-Wave Infrared',r:'8 – 14 µm',bg:'#fab005',see:'حرارة الأشياء العادية: الإنسان والسيارات والمباني.',src:'حرارة صادرة.',sen:'الميكروبولوميتر، أو MCT مبرّد للأداء العالي',cool:'غالبًا لا',use:'المناظير الحرارية، والقيادة ليلًا، وكشف الأعطال الكهربائية، وأعمال الإطفاء.',lim:'دقة أقل، ولا يرى عبر الزجاج، ويصعب معه تمييز التفاصيل.'}];
+document.getElementById('tlist').innerHTML=T.map(t=>`<div class="t"><div class="sw" style="background:${t.bg}">${t.n}<i>${t.e}</i><i>${t.r}</i></div><div><dl><dt>ما يلتقطه</dt><dd>${t.see}</dd><dt>مصدر الصورة</dt><dd>${t.src}</dd><dt>الحساس</dt><dd>${t.sen}</dd><dt>التبريد</dt><dd>${t.cool}</dd><dt>الاستخدامات</dt><dd>${t.use}</dd><dt>العيوب</dt><dd>${t.lim}</dd></dl></div></div>`).join('');
+const S=[['سيليكون CMOS','Silicon CMOS','السيليكون','0.4 – 1.1 µm','لا','منخفض جدًا'],['InGaAs','Indium Gallium Arsenide','إنديوم غاليوم آرسنايد','0.9 – 1.7 µm','بسيط','مرتفع'],['النقاط الكمية','Quantum Dots','حبيبات مثل كبريتيد الرصاص PbS مطلية كسائل','0.4 – 2 µm، ويمكن ضبطه','بسيط','متوسط'],['InSb','Indium Antimonide','أنتيمونيد الإنديوم','1 – 5.5 µm','شديد','مرتفع جدًا'],['MCT','Mercury Cadmium Telluride – HgCdTe','تيلورايد الزئبق والكادميوم، ونسبة مكوناته تحدد نطاقه','من SWIR حتى 14 µm','شديد','مرتفع جدًا'],['الميكروبولوميتر','Microbolometer','غشاء من أكسيد الفاناديوم VOx أو السيليكون','8 – 14 µm','لا','متوسط']];
+document.getElementById('ttab').innerHTML=S.map(r=>`<div><h3>${r[0]}</h3><p class="nm ltr" style="text-align:right">${r[1]}</p><dl><dt>المادة</dt><dd>${r[2]}</dd><dt>يلتقط</dt><dd class="ltr" style="text-align:right">${r[3]}</dd><dt>التبريد</dt><dd>${r[4]}</dd><dt>الثمن</dt><dd>${r[5]}</dd></dl></div>`).join('');
+document.getElementById('slist').innerHTML=T.map(t=>`<div class="card"><h3 style="color:${t.bg.startsWith('#')?t.bg:'#7fb0ff'};margin:0">${t.e.split(':')[0]}</h3><p style="margin:0 0 6px;color:var(--mut);font-size:15px">${t.n}</p><p style="margin:0">${t.see.split('.')[0]}.</p></div>`).join('');
+const ic={
+cam:'<svg viewBox="0 0 64 64"><rect x="6" y="20" width="40" height="26" rx="6" fill="#d9def2"/><path d="M46 28l12-6v20l-12-6z" fill="#aab3d6"/><circle cx="20" cy="33" r="7" fill="#0b1433"/></svg>',
+star:'<svg viewBox="0 0 64 64"><rect x="6" y="24" width="40" height="24" rx="6" fill="#8d9bd6"/><circle cx="20" cy="36" r="7" fill="#0b1433"/><path d="M48 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f7e463"/><circle cx="34" cy="12" r="2" fill="#f7e463"/></svg>',
+ir:'<svg viewBox="0 0 64 64"><rect x="6" y="20" width="40" height="26" rx="6" fill="#d9def2"/><circle cx="20" cy="33" r="7" fill="#0b1433"/><g fill="#c76a8a"><circle cx="34" cy="27" r="2.5"/><circle cx="40" cy="27" r="2.5"/><circle cx="34" cy="39" r="2.5"/><circle cx="40" cy="39" r="2.5"/></g><path d="M50 22c6 6 6 16 0 22" stroke="#c76a8a" stroke-width="3" fill="none"/></svg>',
+nv:'<svg viewBox="0 0 64 64"><rect x="6" y="22" width="22" height="22" rx="8" fill="#5b6aa8"/><rect x="36" y="22" width="22" height="22" rx="8" fill="#5b6aa8"/><rect x="26" y="28" width="12" height="8" fill="#5b6aa8"/><circle cx="17" cy="33" r="7" fill="#3fdc7a"/><circle cx="47" cy="33" r="7" fill="#3fdc7a"/></svg>',
+uv:'<svg viewBox="0 0 64 64"><path d="M4 50h56" stroke="#aab3d6" stroke-width="3"/><path d="M14 50V18M50 50V18M14 18h36" stroke="#8d9bd6" stroke-width="3" fill="none"/><circle cx="32" cy="18" r="8" fill="#b9a3ff" opacity=".7"/><circle cx="32" cy="18" r="3" fill="#fff"/></svg>',
+ms:'<svg viewBox="0 0 64 64"><rect x="10" y="10" width="34" height="34" rx="4" fill="#3b6fe8"/><rect x="16" y="16" width="34" height="34" rx="4" fill="#2fbf71"/><rect x="22" y="22" width="34" height="34" rx="4" fill="#e0662a"/></svg>',
+rad:'<svg viewBox="0 0 64 64"><path d="M10 50 a30 30 0 0 1 30-30" stroke="#4fc1c6" stroke-width="4" fill="none"/><path d="M18 50 a22 22 0 0 1 22-22" stroke="#4fc1c6" stroke-width="3" fill="none" opacity=".7"/><path d="M26 50 a14 14 0 0 1 14-14" stroke="#4fc1c6" stroke-width="3" fill="none" opacity=".5"/><circle cx="50" cy="14" r="4" fill="#f7e463"/><rect x="6" y="50" width="12" height="8" fill="#8d9bd6"/></svg>',
+lid:'<svg viewBox="0 0 64 64"><rect x="4" y="26" width="16" height="14" rx="3" fill="#8d9bd6"/><g stroke="#e8452c" stroke-width="2"><line x1="20" y1="30" x2="58" y2="14"/><line x1="20" y1="33" x2="60" y2="33"/><line x1="20" y1="36" x2="58" y2="52"/></g><g fill="#f7e463"><circle cx="58" cy="14" r="3"/><circle cx="60" cy="33" r="3"/><circle cx="58" cy="52" r="3"/></g></svg>',
+ac:'<svg viewBox="0 0 64 64"><rect x="26" y="8" width="12" height="26" rx="6" fill="#8d9bd6"/><path d="M18 28a14 14 0 0 0 28 0M32 42v12M22 54h20" stroke="#8d9bd6" stroke-width="3" fill="none"/><path d="M50 18c4 4 4 12 0 16M8 18c-4 4-4 12 0 16" stroke="#4fc1c6" stroke-width="3" fill="none"/></svg>'};
+const V=[
+[['cam','الكاميرا النهارية','CCTV / Day camera','صور ملونة عالية التفاصيل تصلح للتعرف على الوجوه ولوحات السيارات، لكنها تحتاج إلى إضاءة كافية.','الأكثر انتشارًا وأقل تكلفة'],
+['star','كاميرات الإضاءة المنخفضة','Starlight / Low-light','حساس سيليكون شديد الحساسية يعطي صورة ملونة بإضاءة الشارع أو القمر فقط.','للشوارع والمواقف ليلًا'],
+['ir','كاميرا نهار وليل بكشاف','Day/Night with IR illuminator','تصوّر بالألوان نهارًا، وفي الليل تشغّل كشافًا من الأشعة تحت الحمراء القريبة لا تراه العين، فتصوّر بالأبيض والأسود.','الأشهر في المنازل والمحلات'],
+['nv','منظار الرؤية الليلية المكثّف','Image Intensifier – I²','يضخّم ضوء النجوم والقمر الخافت آلاف المرات، فتظهر الصورة الخضراء المعروفة. لا يعمل في الظلام التام.','شائع في الاستخدام العسكري']],
+[['uv','كاميرات فوق البنفسجي','Ultraviolet – UV','تلتقط موجات أقصر من المرئي. تُستخدم لكشف التسريب الكهربائي في خطوط الضغط العالي، وفي أنظمة الإنذار من الصواريخ.','تطبيقات متخصصة'],
+['ms','الكاميرات متعددة الأطياف','Multispectral / Hyperspectral','تصوّر عشرات النطاقات في وقت واحد، فتميّز بين المواد، كالتفريق بين التمويه الصناعي والنبات الحقيقي.','الزراعة والاستطلاع والأقمار الصناعية']],
+[['rad','الرادار','Radar','يرسل موجات راديو ويستقبل ارتدادها. يكتشف الأهداف من مسافات بعيدة وعبر الغبار والمطر والظلام، لكنه لا يعطي صورة واضحة.','اكتشاف مبكر بعيد المدى'],
+['lid','الليدار','LiDAR','يرسل نبضات ليزر ويحسب زمن عودتها، فيرسم خريطة ثلاثية الأبعاد دقيقة للمكان.','السيارات الذاتية والمسح ثلاثي الأبعاد'],
+['ac','الحساسات الصوتية والاهتزازية','Acoustic / Seismic','تلتقط أصوات الطائرات المسيّرة والمركبات، أو اهتزاز الأرض من خطوات الأشخاص.','حماية الحدود والمنشآت']]];
+V.forEach((g,i)=>{document.getElementById('sv'+(i+1)).innerHTML=g.map(c=>`<div class="card">${ic[c[0]]}<div><h3>${c[1]} <span class="en">${c[2]}</span></h3><p>${c[3]}</p><span class="tag">${c[4]}</span></div></div>`).join('')});
+const G=[['الطيف الكهرومغناطيسي','Electromagnetic spectrum','كل أنواع الضوء مرتّبة حسب طول الموجة، من المرئي وغير المرئي.'],['الطول الموجي','Wavelength','المسافة بين قمتين متتاليتين في الموجة.'],['الفوتون','Photon','أصغر حبة من الضوء، تحمل قدرًا صغيرًا من الطاقة.'],['الأشعة تحت الحمراء','Infrared – IR','ضوء غير مرئي أطول موجةً من اللون الأحمر.'],['شبه الموصل','Semiconductor','مادة تتوسط بين الموصل والعازل، وتُصنع منها الشرائح والحساسات.'],['فجوة الطاقة','Band gap','أقل طاقة يحتاجها الإلكترون ليتحرك ويولّد تيارًا.'],['الحساس','Sensor / Detector','الجزء الذي يحوّل الضوء إلى إشارة كهربائية داخل الكاميرا.'],['البكسل','Pixel','نقطة واحدة من النقاط الكثيرة التي تتكون منها الصورة.'],['التيار المظلم','Dark current','تيار يولّده الحساس من حرارته الذاتية دون ضوء.'],['الضوضاء','Noise','تشويش يظهر كحبيبات في الصورة ويقلل وضوحها.'],['النوافذ الجوية','Atmospheric windows','أطوال موجية يمرّرها الهواء دون امتصاص كبير.'],['الجرمانيوم','Germanium','مادة تُصنع منها عدسات الكاميرات الحرارية لأنها تمرّر الحرارة.'],['مبرّد ستيرلنغ','Stirling cryocooler','جهاز تبريد صغير بمكابس يبرّد الحساس إلى نحو 196 تحت الصفر.'],['خلية بلتيير','Peltier cooler','قطعة كهربائية صغيرة تبرّد تبريدًا بسيطًا دون أجزاء متحركة.'],['CMOS','Complementary Metal-Oxide-Semiconductor','نوع شائع من شرائح الحساسات المستخدمة في الهواتف والكاميرات.'],['T2SL','Type-II Superlattice','مادة حساسات حديثة مكونة من طبقات رقيقة جدًا متتالية.'],['VOx','Vanadium Oxide','أكسيد الفاناديوم، وتُصنع منه أغشية الميكروبولوميتر.'],['PbS','Lead Sulfide','كبريتيد الرصاص، من أشهر مواد النقاط الكمية.'],['فوق البنفسجي','Ultraviolet – UV','ضوء غير مرئي أقصر موجةً من اللون البنفسجي.'],['مكثّف الصورة','Image Intensifier','جهاز يضخّم الضوء الخافت ليجعل الرؤية الليلية ممكنة.'],['الرادار','Radar','نظام يكتشف الأهداف بإرسال موجات راديو واستقبال ارتدادها.'],['الليدار','LiDAR','نظام يقيس المسافات بنبضات الليزر ويرسم خريطة ثلاثية الأبعاد.'],['متعدد الأطياف','Multispectral','تصوير عدة نطاقات من الضوء في وقت واحد لتمييز المواد.'],['دمج الحساسات','Sensor fusion','الجمع بين عدة حساسات للحصول على صورة أشمل للموقف.']];
+document.getElementById('glist').innerHTML=G.map(g=>`<div><dt>${g[0]} <span class="en">${g[1]}</span></dt><dd>${g[2]}</dd></div>`).join('');
+const D=[['سيليكون',0.35,1.1],['InGaAs',0.9,1.7],['InGaAs الممتد',1.0,2.5],['النقاط الكمية',0.4,2.0],['InSb',1.0,5.5],['MCT',1.0,14],['الميكروبولوميتر',8,14]];
+const lo=Math.log10(0.4),hi=Math.log10(16),pos=l=>(Math.log10(l)-lo)/(hi-lo)*100;
+const s=document.getElementById('wl'),det=document.getElementById('det');
+const band=l=>l<0.7?'المرئي':l<1?'NIR: تحت الحمراء القريبة':l<2.5?'SWIR: قصيرة الموجة':l<3?'بين SWIR و MWIR':l<5?'MWIR: متوسطة الموجة':l<8?'بين MWIR و LWIR':'LWIR: طويلة الموجة (حراري)';
+const air=l=>{const w=(l<1.35)||(l>1.45&&l<1.8)||(l>2&&l<2.5)||(l>=3&&l<=5)||(l>=8&&l<=14);return (w?'يمرّره الهواء':'يمتصه الهواء')+' · '+(l<2.5?'يمرّره الزجاج':'يحجبه الزجاج')};
+function up(){const l=10**(lo+s.value/1000*(hi-lo)),lt=l<1?l.toFixed(2):l<10?l.toFixed(1):l.toFixed(0);
+document.getElementById('wlv').textContent=lt+' µm';document.getElementById('rb').textContent=band(l);
+document.getElementById('re').textContent=(1.24/l).toFixed(2)+' eV';
+const C=Math.round(2898/l-273);document.getElementById('rt').textContent=(C>3000?'الشمس تقريبًا':C>600?'معدن متوهج':C>150?'محرك أو عادم ساخن':C>-20?'الإنسان والأشياء بحرارة الغرفة':'أشياء شديدة البرودة')+' (نحو '+C.toLocaleString('en')+'°م)';
+document.getElementById('ra').textContent=air(l);
+const p=pos(l);det.innerHTML=D.map(d=>{const on=l>=d[1]&&l<=d[2];return `<div><span>${d[0]}</span><div class="bar"><i style="left:${pos(d[1])}%;width:${pos(d[2])-pos(d[1])}%;background:${on?'var(--cool)':'#3a4a8a'}"></i><i style="left:${p}%;width:3px;background:var(--acc)"></i></div><span class="${on?'ok':'no'}">${on?'يلتقط':'لا يلتقط'}</span></div>`}).join('')}
+s.addEventListener('input',up);up();
+}
+</script>
+</body>
+</html>
